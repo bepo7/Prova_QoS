@@ -1,0 +1,264 @@
+# Aulas 20 e 21 — Teste Estrutural
+slides: 15_Aulas20_21_Teste_Estrutural.pdf
+lista: 13_lista_aula20_21_teste_estrutural.pdf
+
+## Resumo
+
+**Teste estrutural (caixa-branca):** deriva os **requisitos de teste da estrutura interna** (o código). Quem testa lê o código e pergunta *o que ainda não foi executado?*. **O resultado esperado continua vindo da especificação.**
+
+**Cobertura** = requisitos exercitados / total de requisitos × 100%.
+
+**Exemplo do Jokenpo** (1 = papel, 2 = pedra, 3 = tesoura; devolve 0 no empate, 1 ou 2 para o vencedor e −1 para escolha inválida):
+```java
+public int jogar(int jogador1, int jogador2) {
+01   int retorno = 0;
+02   if ((jogador1 > 0) && (jogador1 <= 3) && (jogador2 > 0) && (jogador2 <= 3)) {
+03     if (jogador1 != jogador2) {
+04       if ((jogador1 - jogador2) == -1 || (jogador1 - jogador2 == 2))
+05         retorno = 1;
+06       else
+07         retorno = 2;
+       }
+08   } else
+09     retorno = -1;
+10   return retorno;
+}
+```
+- Os testes `jogar(1,3)`, `jogar(3,1)` e `jogar(4,1)` dão **100% das linhas**.
+- A **linha é uma medida frágil**: muda com a **formatação** (o mesmo teste dá 70% com 10 linhas e 85,7% com 7, se o `else` for para a mesma linha). O requisito precisa vir de algo que a formatação não muda: **o grafo**.
+
+**Grafo de fluxo de controle (GFC):** **nó** = bloco de comandos que sempre executam juntos; **aresta** = passagem possível do controle; **nó de decisão** = mais de uma saída. No `for`, inicialização, condição e incremento viram três nós. O **`else` é aresta, não comando** (as linhas 06 e 08 do Jokenpo não viram nó).
+- GFC do Jokenpo: nós 1, 2, 3, 4, 5, 7, 9, 10 (8 nós) e arestas (1,2) (2,3) (2,9) (3,4) (3,10) (4,5) (4,7) (5,10) (7,10) (9,10) (10 arestas). **V(G) = 10 − 8 + 2 = 4.**
+
+**Critérios de fluxo de controle**
+- **Todos-nós (comandos):** cada nó executado ao menos uma vez. É o que a cobertura de linhas tenta medir.
+- **Todas-arestas (decisões):** cada aresta percorrida, ou seja, **cada decisão sai pelos dois lados**. No Jokenpo, os 3 testes deixam **(3,10)** sem passar e falta o **empate `jogar(1,1)`**. **Todas-arestas inclui todos-nós** (o contrário não vale).
+- **Condições:** **cada condição** de uma decisão composta assume V e F. Atenção ao **curto-circuito** do Java (`&&`, `||`): em `jogar(-2, 4)` as outras três condições nem são avaliadas, então **cada condição falsa da linha 02 precisa de um teste só para ela**. No Jokenpo, são 8 testes: (1,3), (3,1), (1,1), (4,1), (−2,4), (1,−2), (1,4), (1,2).
+
+| Critério | Requisitos para `if (A \|\| B)` |
+|---|---|
+| Decisões | (A \|\| B) verdadeira e falsa |
+| Condições | A V e F, B V e F |
+| Decisões/condições | as duas exigências juntas |
+| Condições múltiplas | as **4 combinações** de A e B |
+
+Com `|` (sem curto-circuito), os testes (A=V,B=F) e (A=F,B=V) satisfazem **condições**, mas **não decisões** (a decisão dá V nas duas vezes).
+- **Todos-caminhos:** o critério mais forte, mas **com laço não há conjunto finito** (cada volta a mais é um caminho novo).
+- **Teste de laços:** o laço **não executa, executa 1 vez e executa mais de 1 vez**. Se há máximo: também **max−1, max e max+1**. É o valor limite aplicado ao número de voltas.
+
+**Exemplo da inserção** (ordenação): nós 1 (linha 16 + `i = 1`), 2 (`i < size`), 3 (linhas 18–19), 4 (condição do while), 5 (linhas 21–22), 6 (linha 24 + `i++`), 7 (saída). Arestas: (1,2) (2,3) (2,7) (3,4) (4,5) (4,6) (5,4) (6,2), **V(G) = 8 − 7 + 2 = 3**. Um teste para todas-arestas: `a = {2,1}`, `size = 2`. While 0, 1 e 2 vezes: {1,2}, {2,1} e {3,2,1}.
+
+**Caminho básico (McCabe):** reduz os caminhos aos **independentes** (cada um traz **ao menos uma aresta nova**). Quantos? **V(G) = E − N + 2 = decisões binárias + 1.** Escolha um caminho base e **troque a saída de uma decisão por vez**. O conjunto **não é único** e **sempre cobre todos-nós e todas-arestas**.
+- **JaCoCo diz 8 para o Jokenpo, a aula diz 4:** **GFC por decisão** (10 arestas, 8 nós, V = 4) × **GFC por condição** (18 arestas, 12 nós, V = 8). O JaCoCo conta **cada `&&` e `||` como um desvio a mais**. A classe aparece com 9 (8 + 1 do construtor). *Antes de comparar complexidades, veja de que grafo a ferramenta fala.*
+
+**Fluxo de dados (Rapps e Weyuker, 1985):** segue o valor de cada variável e testa a ligação **definição → uso**.
+- **Definição:** a variável recebe valor (`max = v[i]`).
+- **Uso:** o valor é lido. **c-uso** (computacional: conta, `return`) fica **no nó**. **p-uso** (predicativo: condição) fica **nas arestas que saem da decisão**.
+- `x = x + 1`: primeiro um **c-uso** do valor antigo, depois a **definição** do novo.
+- **Par def-uso:** uma definição e um uso que ela alcança **sem redefinição no caminho**.
+- **Todas-definições:** cada definição chega a **ao menos um** uso. **Todos-usos:** cada definição chega a **todos** os seus usos.
+- Exemplo `maximo`: `max` é definido nos nós 1 e 4 e usado em (3,4), (3,5) e 6, o que dá **6 pares**. `{3,5}` e `{5,3}` dão **100% de branches**, mas **não** todos-usos. O defeito `if (v[i] > v[0])` só é pego por `{1,5,2}` (par <4,(3,5)>). ***100% de branches no JaCoCo não garante todos-usos.***
+
+**Requisito não executável:** não existe entrada que o exercite (caminho inviável, combinação impossível). Por isso nenhuma ferramenta promete 100% em todo critério.
+
+**JaCoCo** (Java Code Coverage): **instrumenta o bytecode** durante os testes, sem mexer no fonte. Gera HTML, XML e CSV (EclEmma é o JaCoCo no Eclipse). `mvn clean test` gera `target/site/jacoco/index.html`.
+| Contador | Mede | Na aula |
+|---|---|---|
+| Instructions | instruções de bytecode | a mais fina |
+| Lines | linhas com ≥ 1 instrução executada | ≈ todos-nós |
+| **Branches** | saídas de cada desvio, **por condição** | **todas-arestas no grafo separado** (usado na Entrega 2) |
+| Cxty | complexidade ciclomática **contando condições** | tamanho do caminho básico |
+| Methods/Classes | ≥ 1 instrução executada | a mais grossa |
+- Cores: **verde** = executado, **amarelo** = desvio com saídas sem teste, **vermelho** = não executado.
+- **Cuidados:** o `jacoco.exec` **acumula** (rode com `clean`); **teste que falha também conta** cobertura; **teste sem `assert` dá a mesma cobertura** que um teste correto. O **JaCoCo não mede fluxo de dados**. *Cobertura diz o que não foi testado, não que o resto foi bem testado.*
+
+## Lista
+
+### Q1
+No teste estrutural, de onde vêm os requisitos de teste e de onde vem o resultado esperado?
+
+(a) Os requisitos vêm do histórico de defeitos, e o resultado esperado do cliente.
+(b) Os requisitos vêm da estrutura interna do programa, e o resultado esperado continua vindo da especificação.
+(c) Os requisitos vêm da especificação, e o resultado esperado vem do código.
+(d) Os dois vêm da especificação.
+(e) Os dois vêm do código.
+>>>
+**(b).** Se o esperado viesse do código, o teste só confirmaria o que o código faz, inclusive os defeitos.
+
+### Q2
+O mesmo teste jogar(1, 3) deu 70% de cobertura de linhas numa versão do Jokenpo e 85,7% em outra, sem nenhum teste novo. O que mudou?
+
+(a) O JUnit mudou de versão. (b) O JaCoCo passou a contar condições. (c) O defeito foi corrigido. (d) O teste passou a percorrer mais arestas. (e) A formatação: o else foi para a mesma linha do comando, e a contagem de linhas mudou.
+>>>
+**(e).** 7/10 = 70% e 6/7 = 85,7%. A linha é uma medida frágil.
+
+### Q3
+Considere o Jokenpo da aula (código no resumo). Os testes jogar(1, 3), jogar(3, 1) e jogar(4, 1) cobrem todos os nós. Que aresta fica sem passar, e que teste a cobre?
+
+(a) Nenhuma: os três testes já cobrem todas as arestas.
+(b) (9,10), coberta por jogar(0, 0).
+(c) (4,5), coberta por jogar(2, 1).
+(d) (2,9), coberta por jogar(5, 5).
+(e) (3,10), coberta por jogar(1, 1).
+>>>
+**(e).** A aresta (3,10) é o lado falso de `jogador1 != jogador2`, ou seja, o **empate**.
+
+### Q4
+Qual relação entre os critérios todos-nós e todas-arestas está correta?
+
+(a) Os dois critérios são equivalentes.
+(b) Todas-arestas inclui todos-nós: quem percorre toda aresta passa por todo nó, e a volta não vale.
+(c) Todos-nós inclui todas-arestas.
+(d) Todas-arestas só se aplica a programas sem laço.
+(e) Nenhum inclui o outro.
+>>>
+**(b).**
+
+### Q5
+Para `if (A | B)`, em que o operador `|` do Java avalia sempre as duas condições, os testes (A verdadeira, B falsa) e (A falsa, B verdadeira) satisfazem:
+
+(a) o critério de decisões, mas não o de condições.
+(b) nenhum critério.
+(c) o critério de condições, mas não o de decisões, porque a decisão dá verdadeiro nas duas vezes.
+(d) o critério de condições múltiplas.
+(e) os critérios de decisões e de condições.
+>>>
+**(c).** Cada condição foi V e F, mas `A | B` foi V nos dois testes. Falta o caso (F, F).
+
+### Q6
+Um laço pode repetir no máximo 10 vezes. Pelo critério de teste de laços, quais quantidades de voltas devem ser exercitadas?
+
+(a) 0, 1, mais de uma, 9, 10 e 11. (b) Todas as quantidades de 0 a 10. (c) 0 e 10. (d) 1, 5 e 10. (e) Só 10.
+>>>
+**(a).** 0, 1, mais de uma, e max − 1, max e max + 1.
+
+### Q7
+No comando `if (saldo > limite)`, que tipo de uso as variáveis saldo e limite têm, e onde ele fica no grafo def-uso?
+
+(a) Uso computacional, nas arestas que saem do nó. (b) Uso computacional, no nó da decisão. (c) Nenhum uso, porque a comparação não altera as variáveis. (d) Definição, no nó da decisão. (e) Uso predicativo, nas arestas que saem do nó de decisão.
+>>>
+**(e) p-uso**, associado às arestas de saída da decisão.
+
+### Q8
+No comando `x = x + 1`, o que acontece com a variável x?
+
+(a) Só definição. (b) Primeiro um uso computacional do valor antigo, depois a definição do novo. (c) Primeiro a definição, depois o uso. (d) Só uso computacional. (e) Uso predicativo.
+>>>
+**(b).**
+
+### Q9
+A conta feita em aula deu complexidade ciclomática 4 para o método jogar, e o JaCoCo informa 8. Qual é a explicação?
+
+(a) A conta da aula está errada.
+(b) O JaCoCo conta as linhas, não as decisões.
+(c) O JaCoCo conta pelo grafo com as condições separadas: cada && e cada || vira um desvio a mais.
+(d) O JaCoCo soma a complexidade dos testes.
+(e) O JaCoCo está errado.
+>>>
+**(c).** São 3 decisões + 1 = 4, contra 7 condições (4 na linha 02, 1 na 03 e 2 na 04) + 1 = 8.
+
+### Q10
+Qual afirmação sobre a cobertura medida pelo JaCoCo está correta?
+
+(a) 100% de branches garante que todos os defeitos foram encontrados.
+(b) Rodar sem o clean sempre dá um número mais preciso.
+(c) O JaCoCo mede os critérios de fluxo de dados.
+(d) Teste que falha não conta para a cobertura.
+(e) Um teste sem nenhum assert dá a mesma cobertura que um teste correto.
+>>>
+**(e).**
+
+### Q11
+Por que o critério todos-caminhos não pode ser satisfeito num programa com laço?
+
+(a) Porque laço não gera caminho no GFC.
+(b) Porque todos-caminhos só se aplica a fluxo de dados.
+(c) Porque o JaCoCo não mede caminhos.
+(d) Porque cada volta a mais no laço é um caminho novo, e os caminhos não têm fim.
+(e) Porque laços sempre têm requisitos não executáveis.
+>>>
+**(d).**
+
+### Q12
+```java
+public int contaNegativos(int[] v) {
+    int c = 0;
+    int i = 0;
+    while (i < v.length) {
+        if (v[i] < 0) {
+            c++;
+        }
+        i++;
+    }
+    return c;
+}
+```
+(a) Desenhe o GFC e numere os nós. (b) Liste os requisitos de todos-nós e de todas-arestas. (c) Dê um único caso de teste que satisfaça todas-arestas, com o resultado esperado. (d) Calcule V(G) e liste os caminhos do teste do caminho básico. (e) Dê as entradas que o teste de laços pede para 0, 1 e mais de uma volta.
+>>>
+**(a)** Nós:
+1. `int c = 0; int i = 0;`
+2. `while (i < v.length)`
+3. `if (v[i] < 0)`
+4. `c++`
+5. `i++`
+6. `return c`
+```
+1 → 2 → 3 → 4 → 5
+    ↑   └───────→ 5
+    └──────────── 5
+    2 → 6
+```
+Arestas: (1,2), (2,3), (2,6), (3,4), (3,5), (4,5), (5,2).
+
+**(b)** Todos-nós: {1, 2, 3, 4, 5, 6}. Todas-arestas: {(1,2), (2,3), (2,6), (3,4), (3,5), (4,5), (5,2)}.
+
+**(c)** `v = {-1, 2}` → esperado **1**. Caminho: 1-2-3-4-5-2-3-5-2-6, que percorre as 7 arestas.
+
+**(d)** V(G) = 7 − 6 + 2 = **3** (ou 2 decisões + 1). Caminhos independentes:
+| Caminho | Entrada | Esperado |
+|---|---|---|
+| 1-2-6 | `{}` | 0 |
+| 1-2-3-5-2-6 | `{4}` | 0 |
+| 1-2-3-4-5-2-6 | `{-4}` | 1 |
+
+(Cada um traz uma aresta nova: (2,6); depois (2,3), (3,5) e (5,2); depois (3,4) e (4,5).)
+
+**(e)** 0 voltas: `v = {}` → 0. 1 volta: `v = {-3}` → 1. Mais de uma: `v = {-1, 5, -2}` → 2. O laço não tem máximo fixo, então não há max − 1, max e max + 1.
+
+### Q13
+```java
+public int desconto(int valor, boolean vip) {
+    int d = 0;              // nó 1
+    if (valor > 100) {      // nó 1
+        d = 10;             // nó 2
+    }
+    if (vip) {              // nó 3
+        d = d + 5;          // nó 4
+    }
+    return valor - d;       // nó 5
+}
+```
+As arestas são (1,2), (1,3), (2,3), (3,4), (3,5) e (4,5). (a) Liste as definições e os usos da variável d e todas as associações def-uso de d, no formato ⟨definição, uso, variável⟩. (b) Mostre que os testes desconto(150, true) e desconto(50, false) satisfazem todas-arestas, mas não todos-usos. (c) Que testes faltam para todos-usos?
+>>>
+**(a)** Definições de `d`: nó **1** (`d = 0`), nó **2** (`d = 10`) e nó **4** (`d = d + 5`). Usos de `d` (todos **c-usos**, não há p-uso de `d`): nó **4** (`d + 5`, uso do valor antigo antes de redefinir) e nó **5** (`valor - d`).
+Associações:
+- ⟨1, 4, d⟩ (caminho 1-3-4)
+- ⟨1, 5, d⟩ (caminho 1-3-5)
+- ⟨2, 4, d⟩ (caminho 2-3-4)
+- ⟨2, 5, d⟩ (caminho 2-3-5)
+- ⟨4, 5, d⟩ (caminho 4-5)
+
+**(b)** `desconto(150, true)` percorre 1-2-3-4-5, ou seja, as arestas (1,2), (2,3), (3,4) e (4,5). `desconto(50, false)` percorre 1-3-5, ou seja, (1,3) e (3,5). Juntos, cobrem as **6 arestas**, e todas-arestas está satisfeito. Mas cobrem só os pares ⟨2,4⟩, ⟨4,5⟩ (primeiro teste) e ⟨1,5⟩ (segundo). Ficam de fora **⟨1,4,d⟩** e **⟨2,5,d⟩**, então todos-usos não está satisfeito.
+
+**(c)**
+- ⟨1,4,d⟩: valor ≤ 100 e vip, caminho 1-3-4-5 → **`desconto(50, true)`**, esperado **45**.
+- ⟨2,5,d⟩: valor > 100 e não vip, caminho 1-2-3-5 → **`desconto(150, false)`**, esperado **140**.
+
+### Q14
+O que é um requisito de teste não executável? Por que a existência desses requisitos faz com que nenhuma ferramenta prometa 100% de cobertura em todo critério? Use o exemplo do método de inserção visto em aula.
+>>>
+Um **requisito de teste não executável** (ou não factível) é um elemento exigido pelo critério (um nó, uma aresta, um caminho, uma combinação de condições ou um par def-uso) para o qual **não existe nenhuma entrada** capaz de exercitá-lo, porque a lógica do programa torna aquele trecho ou percurso impossível (condições contraditórias, código morto, laços com número de voltas amarrado).
+
+Como **decidir se um requisito é executável é, em geral, indecidível**, nenhuma ferramenta consegue identificar e descontar automaticamente todos eles. Então ela não pode prometer que 100% seja sempre alcançável: o máximo atingível pode ser menor que 100%, e cabe a uma pessoa analisar os requisitos restantes. Quanto mais exigente o critério (caminhos, todos-usos, condições múltiplas), mais requisitos não executáveis tendem a aparecer.
+
+**Exemplo na inserção** (GFC: 1 início/`i=1`, 2 `i<size`, 3 `aux`/`j=i-1`, 4 condição do while, 5 corpo do while, 6 `a[j+1]=aux; i++`, 7 saída): na **primeira** iteração do `for` (i = 1), `j` começa em 0, então o `while` pode executar **no máximo uma vez** (depois do `j--`, `j = -1` e a condição `j >= 0` fica falsa). Um caminho como **1-2-3-4-5-4-5-4-6-2-7** (duas voltas do while na primeira e única iteração do for, e depois sair) é exigido por um critério de caminhos ou de laços, mas **não existe entrada que o percorra**: é um requisito não executável. Da mesma forma, dentro do `for` a primeira avaliação de `j >= 0` nunca é falsa (j = i − 1 ≥ 0), o que torna inviáveis os caminhos que dependem disso.

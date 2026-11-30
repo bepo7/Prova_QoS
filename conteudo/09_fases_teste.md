@@ -72,8 +72,8 @@ O teste de sistema é o mais realista, mas é lento, difícil de escrever e **qu
 | Onde | ambiente do **desenvolvedor** | ambiente do **cliente** |
 | Quem usa | grupo restrito de usuários finais | usuários finais reais |
 | Quem observa | o desenvolvedor, ao vivo | **ninguém**: o usuário relata depois |
-- **UAT:** o usuário final confirma que o software atende aos requisitos de negócio. **Não é caça a defeito, é confirmação de que serve.** Ocorre depois do teste de sistema.
-- **Critério como cenário (BDD/Gherkin):** *Dado* ... *Quando* ... *Então* .... É legível por quem não programa. **BDD é uma abordagem de desenvolvimento, não uma fase.** *Escrever o cenário em Gherkin não torna o teste um teste de aceitação* (Cucumber liga o cenário ao código).
+- **UAT (User Acceptance Testing, teste de aceitação do usuário):** o usuário final confirma que o software atende aos requisitos de negócio. **Não é caça a defeito, é confirmação de que serve.** Ocorre depois do teste de sistema.
+- **Critério como cenário (BDD/Gherkin; BDD = Behavior-Driven Development, desenvolvimento orientado a comportamento):** *Dado* ... *Quando* ... *Então* .... É legível por quem não programa. **BDD é uma abordagem de desenvolvimento, não uma fase.** *Escrever o cenário em Gherkin não torna o teste um teste de aceitação* (Cucumber liga o cenário ao código).
 
 **Regressão:** dá confiança de que **a mudança não prejudicou o que já funcionava**. É disparada por correção, nova funcionalidade, refatoração, atualização de biblioteca, mudança de ambiente ou novo módulo. *A mudança é local, o risco não é.*
 | Estratégia | Vantagem | Desvantagem |

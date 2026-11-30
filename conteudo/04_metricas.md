@@ -177,6 +177,9 @@ Veiculo
         Moto
     Aquatico
 ```
+
+<figure class="fig"><svg viewBox="0 0 520 255" width="520" role="img" xmlns="http://www.w3.org/2000/svg"><line class="e" x1="270" y1="39" x2="170" y2="75"/><line class="e" x1="270" y1="39" x2="400" y2="75"/><line class="e" x1="170" y1="109" x2="100" y2="145"/><line class="e" x1="170" y1="109" x2="240" y2="145"/><line class="e" x1="100" y1="179" x2="100" y2="215"/><rect class="n hot" x="208" y="5" width="124" height="34" rx="8"/><text class="t b" x="270" y="26.5" text-anchor="middle">Veiculo</text><rect class="n" x="108" y="75" width="124" height="34" rx="8"/><text class="t b" x="170" y="96.5" text-anchor="middle">Terrestre</text><rect class="n" x="338" y="75" width="124" height="34" rx="8"/><text class="t b" x="400" y="96.5" text-anchor="middle">Aquatico</text><rect class="n" x="38" y="145" width="124" height="34" rx="8"/><text class="t b" x="100" y="166.5" text-anchor="middle">Carro</text><rect class="n" x="178" y="145" width="124" height="34" rx="8"/><text class="t b" x="240" y="166.5" text-anchor="middle">Moto</text><rect class="n" x="38" y="215" width="124" height="34" rx="8"/><text class="t b" x="100" y="236.5" text-anchor="middle">CarroEletrico</text></svg><figcaption>A mesma hierarquia desenhada como árvore: cada linha liga a classe mãe (em cima) à filha (embaixo).</figcaption></figure>
+
 Qual alternativa está correta?
 
 (a) DIT(CarroEletrico) = 4 e NOC(Veiculo) = 5.

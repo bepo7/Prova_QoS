@@ -35,6 +35,24 @@ Dois passos: (1) identificar as classes **válidas e inválidas** (é aqui que e
 
 **Exemplo do IMC** (e-mail, peso, altura → faixa): 11 classes de entrada geraram **8 casos** (o 1º cobre as 4 válidas). **Classes de saída** (baixo peso, normal, sobrepeso, obesidade, obesidade grave) acrescentam casos. *Sem classe de saída, o teste acerta a validação e erra a regra de negócio.*
 
+| Condição de entrada (IMC) | Classes válidas | Classes inválidas |
+|---|---|---|
+| Tamanho T do e-mail | 5 ≤ T ≤ 100 **(1)** | T < 5 **(2)** e T > 100 **(3)** |
+| E-mail contém @ | sim **(4)** | não **(5)** |
+| Peso P | 1,0 ≤ P ≤ 999,9 **(6)** | P < 1,0 **(7)** e P > 999,9 **(8)** |
+| Altura A | 0,10 ≤ A ≤ 9,99 **(9)** | A < 0,10 **(10)** e A > 9,99 **(11)** |
+
+*Onze classes numeradas: o número amarra a classe ao caso de teste.* Um caso cobre (1), (4), (6) e (9) juntas; cada inválida ganha um caso só para ela (7 casos), o que dá 8.
+
+| Classe de saída | Caso de teste (e-mail; peso; altura) | IMC |
+|---|---|---|
+| baixo peso (12) | jose@dasilva.com; 40,0; 1,60 | 15,6 |
+| normal (13) | jose@dasilva.com; 63,4; 1,60 | 24,8 |
+| sobrepeso (14) | jose@dasilva.com; 71,5; 1,60 | 27,9 |
+| obesidade (15) | jose@dasilva.com; 85,2; 1,60 | 33,3 |
+| obesidade grave (16) | jose@dasilva.com; 150,6; 1,81 | 46,0 |
+
+
 **O critério não enxerga a implementação.** Uma implementação que compara o IMC **valor a valor** (`if (imc == 18.6)`) deixa buracos (entre 18,6 e 18,7) que **nenhum caso derivado da especificação** encontra, porque os mesmos casos servem para as duas implementações. Isso é trabalho para o **teste estrutural**.
 
 ### Análise do valor limite
@@ -48,6 +66,18 @@ Exige casos **nas fronteiras** de cada classe. **Complementa** o particionamento
 - Versão da disciplina para um campo de 1 a 100: **0, 1, 100, 101**. No exemplo do peso (1,0 a 999,9), a tabela da aula também lista os valores logo dentro: 0,9 / 1,0 / 1,1 / 999,8 / 999,9 / 1000,0.
 - **Limite de saída:** é preciso fazer a conta ao contrário. IMC = 18,5 com altura 2,00 exige peso 74,0 (com 73,6 o IMC vira 18,4).
 
+| Peso | Classe | Por que está na lista |
+|---|---|---|
+| 0,9 | inválida | logo abaixo do limite inferior |
+| **1,0** | válida | o limite inferior |
+| 1,1 | válida | logo acima do limite inferior |
+| 999,8 | válida | logo abaixo do limite superior |
+| **999,9** | válida | o limite superior |
+| 1000,0 | inválida | logo acima do limite superior |
+
+*Seis valores para uma condição que o particionamento cobria com três.*
+
+
 ### Tabela de decisão (grafo causa-efeito)
 Particionamento e valor limite olham **um campo de cada vez**. Quando a **ação depende da combinação** de condições, usa-se a tabela de decisão. Todas as combinações dão **2ⁿ** (n condições).
 1. **Separar condições** (perguntas sim/não) **de ações** (o que o sistema faz).
@@ -55,7 +85,65 @@ Particionamento e valor limite olham **um campo de cada vez**. Quando a **ação
 3. **Juntar as colunas que não mudam a ação.** O **traço (–)** marca uma **condição que não importa** naquela regra.
 4. **Cada regra (coluna) vira um caso de teste**, com valores concretos.
 
-Exemplo do frete (expressa → integral; ≥ 200 **e** assinante → grátis; só uma das duas → metade; nenhuma → integral): **8 combinações, 5 regras, 5 casos**.
+**As partes da tabela:** **condição** = cada linha de cima, uma pergunta de sim ou não sobre a entrada; **ação** = cada linha de baixo, o que o sistema faz; **regra** = cada coluna, uma combinação de respostas com as ações que ela dispara. O **X** marca a ação que a regra dispara e o **traço (–)** marca a condição que ali não importa. *A tabela é a regra de negócio em forma testável: uma coluna, um caso de teste.*
+
+#### Exemplo da aula: política de frete (RF-07)
+
+> A loja dá **frete grátis** para pedido de **200 reais ou mais** feito por **assinante**. Quando **só uma** das duas condições é atendida, o frete sai pela **metade**. Pedido abaixo de 200 reais, de cliente não assinante, paga frete **integral**. **Entrega expressa** paga frete **integral**, qualquer que seja o pedido ou o cliente.
+
+**Passo 1: separar condições e ações.** Condições: C1 pedido de 200 ou mais, C2 cliente assinante, C3 entrega expressa. Ações: A1 frete grátis, A2 frete com metade do preço, A3 frete integral.
+
+**Passo 2: enumerar todas as combinações** (3 condições → 2³ = 8 colunas, nenhuma fica de fora)
+
+| | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| **C3** entrega expressa | S | S | S | S | N | N | N | N |
+| **C1** pedido de 200 ou mais | S | S | N | N | S | S | N | N |
+| **C2** cliente assinante | S | N | S | N | S | N | S | N |
+| **A1** frete grátis | | | | | X | | | |
+| **A2** frete com metade do preço | | | | | | X | X | |
+| **A3** frete integral | X | X | X | X | | | | X |
+
+**Passo 3: juntar o que não muda a ação.** As colunas 1 a 4 disparam a mesma ação e só diferem no que ali não importa, então viram a regra R1, com traço em C1 e C2.
+
+| | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|
+| **C3** entrega expressa | S | N | N | N | N |
+| **C1** pedido de 200 ou mais | – | S | S | N | N |
+| **C2** cliente assinante | – | S | N | S | N |
+| **A1** frete grátis | | X | | | |
+| **A2** frete com metade do preço | | | X | X | |
+| **A3** frete integral | X | | | | X |
+
+*Oito combinações, cinco regras, cinco casos de teste.*
+
+**Passo 4: cada regra vira um caso de teste.** A regra responde S ou N; o caso precisa de um **valor concreto** em cada campo.
+
+| Caso | Pedido | Cliente | Entrega | Esperado | Regra |
+|---|---|---|---|---|---|
+| CT1 | 80,00 | não assinante | expressa | frete integral | R1 |
+| CT2 | 250,00 | assinante | padrão | frete grátis | R2 |
+| CT3 | 250,00 | não assinante | padrão | metade do preço | R3 |
+| CT4 | 80,00 | assinante | padrão | metade do preço | R4 |
+| CT5 | 80,00 | não assinante | padrão | frete integral | R5 |
+
+Em CT1, os dois traços de R1 viraram 80 reais e "não assinante" por escolha de quem testa. *Dá para dizer qual regra cada caso cobre.*
+
+#### Exercício da aula: matrícula
+
+> O sistema aceita a inscrição quando o aluno **cumpriu o pré-requisito**, **há vaga** e **não há choque de horário**. Sem vaga (com as outras duas atendidas), o aluno vai para a **lista de espera**. Com choque de horário, a inscrição é **recusada**. Sem o pré-requisito, a inscrição é **recusada**.
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Pré-requisito cumprido | S | S | S | N |
+| Sem choque de horário | S | S | N | – |
+| Há vaga | S | N | – | – |
+| Matrícula efetivada | X | | | |
+| Lista de espera | | X | | |
+| Recusa por choque de horário | | | X | |
+| Recusa por pré-requisito | | | | X |
+
+*Oito combinações, quatro regras. A ordem das condições segue a precedência:* sem pré-requisito, nada mais importa.
 - **Compensa** quando a ação depende da combinação de 2+ condições, o requisito está em prosa ou é preciso rastrear qual regra cada caso cobre.
 - **Não compensa** quando as condições têm muitos valores (vira classe de equivalência) ou são muitas (10 condições = 1024 colunas).
 

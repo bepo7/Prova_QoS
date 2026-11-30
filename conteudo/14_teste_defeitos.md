@@ -15,6 +15,14 @@ Dois critérios: **semeadura de defeitos** e **teste de mutação**.
 Alguém insere **S** defeitos artificiais conhecidos, e quem testa não sabe quantos são nem onde estão. Os testes encontram **s** semeados e **n** reais.
 - Hipótese: **s / S = n / N** → **N = n × S / s** (defeitos reais estimados). **Restantes = N − n.**
 - Exemplo: S = 10, s = 8, n = 24 → N = 24 × 10 / 8 = **30**, e restam **6**.
+
+| | Semeados | Reais |
+|---|---|---|
+| No programa | S = 10 (conhecido) | N = ? (desconhecido) |
+| Encontrados pelos testes | s = 8 | n = 24 |
+
+s / S = 8 / 10 = 80% dos semeados. Se os testes acharam 80% dos reais também, N = 24 / 0,8 = 30, e ainda há 30 − 24 = 6 no código.
+
 - **A hipótese:** semeados e reais precisam ter **a mesma chance de serem encontrados**. Semeado fácil demais faz s/S ficar alto e N ficar baixo (subestima); semeado difícil demais faz o contrário.
 - **n = 0 não significa zero defeitos**: os testes não detectaram, o que é diferente de não existir. (Dijkstra de novo.) Se s = 0, a conta nem existe.
 - Limites: depende de semeados parecidos com os reais, é imprecisa com poucos reais, semear à mão é caro (e é preciso remover depois) e vários defeitos na mesma versão interferem uns nos outros. **A mutação automatiza a ideia: um defeito por versão, gerado por regra.**
@@ -47,10 +55,54 @@ Inserir defeitos artificiais (**mutantes**, cada um com **uma única alteração
 
 ROR no Jokenpo inteiro: 7 operadores relacionais × 5 = **35 mutantes**. Só a linha 02 dá 4 × 5 = **20**.
 
+| Linha | Operadores relacionais | Mutantes |
+|---|---|---|
+| 02 | `>`, `<=`, `>` e `<=` | 4 × 5 = 20 |
+| 03 | `!=` | 1 × 5 = 5 |
+| 04 | `==` e `==` | 2 × 5 = 10 |
+| **Total** | 7 ocorrências | **35** |
+
+#### Exercício da aula: ROR em `jogador1 > 0` (linha 02), contra os 8 testes de condições
+
+| Mutante | Resultado | Morto por |
+|---|---|---|
+| `jogador1 < 0` | morto | (1, 3), (3, 1), (1, 1) e (1, 2) |
+| `jogador1 <= 0` | morto | os mesmos quatro |
+| `jogador1 >= 0` | **vivo** | nenhum |
+| `jogador1 == 0` | morto | os mesmos quatro |
+| `jogador1 != 0` | **vivo** | nenhum |
+
+*Três mortos e dois vivos.* Os vivos não são equivalentes, então faltam testes:
+
+| Mutante | Teste novo | Original | Mutante |
+|---|---|---|---|
+| `jogador1 >= 0` | `jogar(0, 1)` | −1 | 1 |
+| `jogador1 != 0` | `jogar(-1, 1)` | −1 | 2 |
+
+**Contas de escore**
+
+| Situação | Gerados | Mortos | Equiv. | Escore |
+|---|---|---|---|---|
+| ROR em `jogador1 > 0`, oito testes | 5 | 3 | 0 | 60% |
+| O mesmo, mais (0, 1) e (−1, 1) | 5 | 5 | 0 | 100% |
+| ROR na linha 02 inteira, oito testes | 20 | 17 | 0 | 85% |
+| Linha 02, mais (0, 1), (−1, 1) e (1, 0) | 20 | 20 | 0 | 100% |
+
+
 **Custo e redução:** cada mutante roda a suíte, e um sistema pode ter dezenas de milhares. Para reduzir: **mutação seletiva** (poucos operadores), **amostragem**, rodar **só os testes que executam a linha mutada** e parar no primeiro que falha (o PIT faz isso) e restringir às classes importantes. **No Google**, os mutantes vivos aparecem como comentário na revisão de código, **só nas linhas alteradas**.
 
 **PIT (pitest.org):** muta o **bytecode** (sem recompilar), mede a cobertura antes e roda só os testes que cobrem cada linha mutada. Precisa do `pitest-junit5-plugin` para enxergar o JUnit 5. Roda com `mvn clean test-compile org.pitest:pitest-maven:mutationCoverage`, fora da fase `test`, e gera `target/pit-reports/index.html`.
-- Mutadores padrão: **CONDITIONALS_BOUNDARY** (`<` vira `<=`), **NEGATE_CONDITIONALS** (`==` vira `!=`), **MATH** (`+` vira `-`), **INCREMENTS** (`i++` vira `i--`), **INVERT_NEGS**, **VOID_METHOD_CALLS** (apaga a chamada) e **Retornos** (0, false, null...).
+- Mutadores padrão do PIT:
+
+| Mutador | O que faz | Operador clássico |
+|---|---|---|
+| CONDITIONALS_BOUNDARY | `<` vira `<=`, `>` vira `>=`, e o contrário | ROR, na fronteira |
+| NEGATE_CONDITIONALS | `==` vira `!=`, `<` vira `>=`, e assim por diante | ROR |
+| MATH | `+` vira `-`, `*` vira `/`, e outros | AOR |
+| INCREMENTS | `i++` vira `i--` | AOR |
+| INVERT_NEGS | `-x` vira `x` | troca de sinal |
+| VOID_METHOD_CALLS | apaga a chamada de um método void | SDL |
+| Retornos | troca o valor devolvido por 0, false, true, vazio ou null | sem par clássico |
 - **Mutation Coverage** considera **todos** os mutantes gerados; **Test Strength** considera só os mutantes **executados por algum teste**.
 - **Cuidados:** só roda com todos os testes passando; mutante em **laço infinito** estoura o tempo e **conta como morto**; mutante em linha **não executada** conta como não morto (falta cobertura, não asserção); um **teste instável mata mutante por acaso**; o **escore só se compara com o mesmo conjunto de mutadores** (DEFAULTS 83%, STRONGER 85%, ALL 90% com os mesmos testes).
 

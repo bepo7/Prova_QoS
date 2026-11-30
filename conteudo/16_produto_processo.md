@@ -39,6 +39,28 @@ lista: 15_lista_aula27_28_produto_processo_maturidade.pdf
 - **Justificativa boa cita o sistema e a consequência da falha.** "Segurança é fundamental em qualquer sistema" não sustenta nada. *Se toda característica ficou Alta, nenhuma decisão foi tomada.*
 - **Do nível ao requisito verificável:** desempenho ("95% das páginas em ≤ 3 s com 100 usuários", verificado por teste de carga); segurança ("bloqueio por 15 min após 5 tentativas", teste de sistema); confiabilidade ("se o pagamento falhar o pedido não se perde", mock que falha); manutenibilidade ("nenhuma classe nova com V(G) > 30", quality gate).
 
+Exemplo da aula, uma loja online como a SauceDemo:
+
+| Característica | Nível | Por quê |
+|---|---|---|
+| Adequação funcional | Alta | total errado no carrinho vira cobrança errada |
+| Desempenho | Média | lentidão perde venda, mas a compra se completa |
+| Compatibilidade | Baixa | integra apenas com o meio de pagamento |
+| Capacidade de interação | Alta | cliente que não conclui a compra vai embora |
+| Confiabilidade | Alta | loja fora do ar não vende |
+| Segurança | Crítica | guarda dados pessoais e de pagamento |
+| Manutenibilidade | Média | promoções mudam, o fluxo de compra muda pouco |
+| Flexibilidade | Baixa | roda em um único ambiente, o navegador |
+| Safety | Não se aplica | falha não põe pessoas em perigo |
+
+| Característica | Requisito verificável | Como verificar |
+|---|---|---|
+| Desempenho | 95% das páginas abrem em até 3 s com 100 usuários | teste de carga |
+| Segurança | após 5 tentativas erradas, o login bloqueia por 15 min | teste de sistema |
+| Confiabilidade | se o pagamento falhar, o pedido não se perde | mock que falha (Aula 13) |
+| Manutenibilidade | nenhuma classe nova com V(G) acima de 30 | quality gate (Aula 24) |
+
+
 ### Aula 28: Qualidade do processo e maturidade
 **O processo influencia o produto.** Melhorar o processo melhora o produto **antes de ele existir**. Processo de software é o conjunto de atividades, métodos, práticas e tecnologias para desenvolver e manter software (CMMI). Precisa ser documentado, compreendido e seguido, e pode ser definido, gerenciado, medido e melhorado.
 
@@ -56,9 +78,24 @@ lista: 15_lista_aula27_28_produto_processo_maturidade.pdf
 - **Capaz:** é **estável e atende ao requisito**.
 - Carro (25–90 min): nem estável nem capaz. Ônibus fretado (35–39): estável e capaz. **A pé (120–125): estável, mas não capaz.**
 
+| Chegar ao Fundão em até 40 min | Tempos observados | Estável? | Capaz? |
+|---|---|---|---|
+| Carro | 25 a 90 min | não | não |
+| Ônibus fretado | 35 a 39 min | sim | **sim** |
+| A pé | 120 a 125 min | sim | **não** |
+
+
 **Modelo de maturidade:** define **as características** que os processos devem ter, **um caminho** para implantar o que falta e **um método de avaliação**. *O modelo diz **o que** fazer; o **como** fica com a organização*, e por isso **pode ser usado com métodos ágeis** (Scrum diz como trabalhar e o CMMI diz o que precisa estar presente).
 
 **CMMI** (Capability Maturity Model Integration): SW-CMM 1.0 em 1991, CMMI em 2000, hoje mantido pela **ISACA** (v3.0, 2023). Organização: categoria → área de capacidade → área de prática → prática. Categorias: **Fazendo** (requisitos, V&V, revisão por pares), **Gerenciando** (estimativas, planejamento, riscos), **Disponibilizando** (gerência de configuração, análise de causas) e **Melhorando** (gestão de processos, desempenho e medição).
+
+| Categoria | Objetivo | Exemplos de áreas de prática | Onde vimos na disciplina |
+|---|---|---|---|
+| Fazendo | produzir e entregar | Requisitos, Verificação e Validação, Revisão por Pares | V&V (Aula 3 e as técnicas de teste), revisão por pares (Aula 4, inspeção) |
+| Gerenciando | planejar e gerenciar | Estimativas, Planejamento, Riscos | planejamento (Aula 10, plano de teste) |
+| Disponibilizando | apoiar a entrega | Gerenciamento de Configuração, Análise de Causas | gerência de configuração (Aula 24, repositório e pipeline) |
+| Melhorando | manter e melhorar | Gestão de Processos, Gestão de Desempenho e Medição | medição (Aula 5, métricas e GQM) |
+
 | Nível | Nome | Característica |
 |---|---|---|
 | 0 | Incompleto | ad hoc, desconhecido |

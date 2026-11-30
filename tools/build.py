@@ -78,8 +78,22 @@ def md_inline(t: str) -> str:
     return re.sub(r"^<p>(.*)</p>$", r"\1", h.strip(), flags=re.S)
 
 
+def mark_decision_tables(h: str) -> str:
+    """Tabelas cujas células (fora a 1ª coluna) são só S, N, X, – ou vazias ganham a classe dt (centralizadas)."""
+    def fix(m):
+        t = m.group(0)
+        cells = re.findall(r"<td>(.*?)</td>", t)
+        rows = re.findall(r"<tr>(.*?)</tr>", t, flags=re.S)
+        body = [re.findall(r"<td>(.*?)</td>", r)[1:] for r in rows]
+        vals = [c.strip() for r in body for c in r]
+        if vals and all(v in ("", "S", "N", "X", "–", "-") for v in vals):
+            return t.replace("<table>", '<table class="dt">', 1)
+        return t
+    return re.sub(r"<table>.*?</table>", fix, h, flags=re.S)
+
+
 def md(text: str) -> str:
-    return markdown.markdown(fix_blocks(text), extensions=["extra", "sane_lists"])
+    return mark_decision_tables(markdown.markdown(fix_blocks(text), extensions=["extra", "sane_lists"]))
 
 
 def parse(path: Path):
@@ -314,6 +328,22 @@ background:var(--card);border:1px solid var(--line);border-left:6px solid var(--
 .md em{color:var(--muted)}
 .md strong em,.md em strong{color:var(--fg)}
 .md blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--tc,var(--line));background:var(--ts,var(--code));border-radius:0 8px 8px 0}
+.fig{margin:16px 0;padding:14px 12px 10px;background:var(--ts,var(--code));border:1px solid var(--tm,var(--line));border-radius:12px;text-align:center;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.fig .n{fill:var(--card);stroke:var(--tc,#7c3aed);stroke-width:1.6}
+.fig .n.hot{fill:var(--tc,#7c3aed)}.fig .n.hot+text,.fig .n.hot+text+text{fill:var(--card)}
+.fig .n.s{stroke-dasharray:4 3}
+.fig .n.dev{fill:hsl(10 75% var(--Lsoft));stroke:hsl(10 70% var(--Ls))}
+.fig .n.tst{fill:hsl(215 80% var(--Lsoft));stroke:hsl(215 70% var(--Ls))}
+.fig .e{stroke:var(--muted);stroke-width:1.5;fill:none}
+.fig .e.vline{stroke-dasharray:5 5;opacity:.6}
+.fig .ah{fill:var(--muted)}
+.fig .t{fill:var(--fg);font:12.5px system-ui,sans-serif}.fig .t.b{font-weight:700;font-size:13.5px}
+.fig .lb{fill:var(--tc,var(--muted));font:italic 700 11.5px system-ui,sans-serif}
+.md h4{font-size:16px;margin:24px 0 6px;padding:6px 12px;border-radius:8px;background:var(--ts,var(--code));color:var(--tc,inherit);display:inline-block}
+.md table.dt td:not(:first-child),.md table.dt th:not(:first-child){text-align:center;min-width:34px}
+.md table.dt td:not(:first-child){font-weight:700;color:var(--tc,inherit)}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
 .pg{text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 14px;border-radius:999px;color:#fff;background:hsl(var(--h) 65% 48%)}
 .pg:hover{filter:brightness(1.1)}

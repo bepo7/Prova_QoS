@@ -25,15 +25,39 @@ public int jogar(int jogador1, int jogador2) {
 }
 ```
 - Os testes `jogar(1,3)`, `jogar(3,1)` e `jogar(4,1)` dão **100% das linhas**.
+
+| Teste | Linhas executadas | Cobertura acumulada |
+|---|---|---|
+| `jogar(1, 3)` | 01 02 03 04 06 07 10 | 70% |
+| `jogar(3, 1)` | 01 02 03 04 05 10 | 80% |
+| `jogar(4, 1)` | 01 02 08 09 10 | 100% |
+
 - A **linha é uma medida frágil**: muda com a **formatação** (o mesmo teste dá 70% com 10 linhas e 85,7% com 7, se o `else` for para a mesma linha). O requisito precisa vir de algo que a formatação não muda: **o grafo**.
 
 **Grafo de fluxo de controle (GFC):** **nó** = bloco de comandos que sempre executam juntos; **aresta** = passagem possível do controle; **nó de decisão** = mais de uma saída. No `for`, inicialização, condição e incremento viram três nós. O **`else` é aresta, não comando** (as linhas 06 e 08 do Jokenpo não viram nó).
 - GFC do Jokenpo: nós 1, 2, 3, 4, 5, 7, 9, 10 (8 nós) e arestas (1,2) (2,3) (2,9) (3,4) (3,10) (4,5) (4,7) (5,10) (7,10) (9,10) (10 arestas). **V(G) = 10 − 8 + 2 = 4.**
 
+<figure class="fig"><svg viewBox="0 0 320 355" width="320" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="170.0" y1="42.0" x2="170.0" y2="61.0" marker-end="url(#ah6)"/><line class="e" x1="157.1" y1="91.1" x2="114.4" y2="127.6" marker-end="url(#ah6)"/><text class="lb" x="141" y="110">V</text><line class="e" x1="180.9" y1="93.1" x2="257.8" y2="185.4" marker-end="url(#ah6)"/><text class="lb" x="226" y="140">F</text><line class="e" x1="100.0" y1="157.0" x2="100.0" y2="181.0" marker-end="url(#ah6)"/><text class="lb" x="106" y="170">V</text><path class="e" d="M114.2,149.3 Q215,215 176.9,312.3" marker-end="url(#ah6)"/><text class="lb" x="181" y="225">F</text><line class="e" x1="89.0" y1="213.0" x2="57.3" y2="250.5" marker-end="url(#ah6)"/><text class="lb" x="78" y="232">V</text><line class="e" x1="110.4" y1="213.5" x2="138.4" y2="249.9" marker-end="url(#ah6)"/><text class="lb" x="131" y="232">F</text><line class="e" x1="60.1" y1="272.8" x2="153.1" y2="321.2" marker-end="url(#ah6)"/><line class="e" x1="155.0" y1="281.2" x2="164.4" y2="311.8" marker-end="url(#ah6)"/><line class="e" x1="259.6" y1="213.5" x2="181.6" y2="314.9" marker-end="url(#ah6)"/><circle class="n" cx="170" cy="25" r="17"/><text class="t b" x="170" y="29.5" text-anchor="middle">1</text><circle class="n" cx="170" cy="80" r="17"/><text class="t b" x="170" y="84.5" text-anchor="middle">2</text><circle class="n" cx="100" cy="140" r="17"/><text class="t b" x="100" y="144.5" text-anchor="middle">3</text><circle class="n" cx="270" cy="200" r="17"/><text class="t b" x="270" y="204.5" text-anchor="middle">9</text><circle class="n" cx="100" cy="200" r="17"/><text class="t b" x="100" y="204.5" text-anchor="middle">4</text><circle class="n" cx="45" cy="265" r="17"/><text class="t b" x="45" y="269.5" text-anchor="middle">5</text><circle class="n" cx="150" cy="265" r="17"/><text class="t b" x="150" y="269.5" text-anchor="middle">7</text><circle class="n" cx="170" cy="330" r="17"/><text class="t b" x="170" y="334.5" text-anchor="middle">10</text></svg><figcaption>GFC do Jokenpo (por decisão): 8 nós, 10 arestas, <b>V(G) = 10 − 8 + 2 = 4</b>. Os 3 testes de 100% de linhas não passam pela aresta (3,10): falta o empate <code>jogar(1,1)</code>.</figcaption></figure>
+
+
 **Critérios de fluxo de controle**
 - **Todos-nós (comandos):** cada nó executado ao menos uma vez. É o que a cobertura de linhas tenta medir.
 - **Todas-arestas (decisões):** cada aresta percorrida, ou seja, **cada decisão sai pelos dois lados**. No Jokenpo, os 3 testes deixam **(3,10)** sem passar e falta o **empate `jogar(1,1)`**. **Todas-arestas inclui todos-nós** (o contrário não vale).
 - **Condições:** **cada condição** de uma decisão composta assume V e F. Atenção ao **curto-circuito** do Java (`&&`, `||`): em `jogar(-2, 4)` as outras três condições nem são avaliadas, então **cada condição falsa da linha 02 precisa de um teste só para ela**. No Jokenpo, são 8 testes: (1,3), (3,1), (1,1), (4,1), (−2,4), (1,−2), (1,4), (1,2).
+
+| Teste | Entrada | O que ele acrescenta |
+|---|---|---|
+| papel perde para tesoura | (1, 3) | 4.1 falsa e 4.2 falsa |
+| tesoura ganha de papel | (3, 1) | 4.2 verdadeira |
+| empate | (1, 1) | 3 falsa |
+| escolha inválida | (4, 1) | 2.2 falsa |
+| jogador 1 negativo | (−2, 4) | 2.1 falsa |
+| jogador 2 negativo | (1, −2) | 2.3 falsa |
+| jogador 2 acima de 3 | (1, 4) | 2.4 falsa |
+| papel ganha de pedra | (1, 2) | 4.1 verdadeira |
+
+*Os quatro de todas-arestas e mais quatro, um por condição* (2.1 a 2.4 são as quatro condições da linha 02; 4.1 e 4.2, as duas da linha 04).
+
 
 | Critério | Requisitos para `if (A \|\| B)` |
 |---|---|
@@ -45,6 +69,19 @@ public int jogar(int jogador1, int jogador2) {
 Com `|` (sem curto-circuito), os testes (A=V,B=F) e (A=F,B=V) satisfazem **condições**, mas **não decisões** (a decisão dá V nas duas vezes).
 - **Todos-caminhos:** o critério mais forte, mas **com laço não há conjunto finito** (cada volta a mais é um caminho novo).
 - **Teste de laços:** o laço **não executa, executa 1 vez e executa mais de 1 vez**. Se há máximo: também **max−1, max e max+1**. É o valor limite aplicado ao número de voltas.
+
+Exemplo da aula, laço do somatório com max = 3:
+
+| Requisito | Entrada | Caminho |
+|---|---|---|
+| não executa | n = 0 | 1-2-4 |
+| executa uma vez | n = 1 | 1-2-3-2-4 |
+| mais de uma vez, e max − 1 | n = 2 | 1-2-3-2-3-2-4 |
+| max | n = 3 | 1-2-3-2-3-2-3-2-4 |
+| max + 1 | n = 4 | 1-2-3-2-3-2-3-2-3-2-4 |
+
+*Cinco caminhos no lugar de infinitos.*
+
 
 **Exemplo da inserção** (ordenação): nós 1 (linha 16 + `i = 1`), 2 (`i < size`), 3 (linhas 18–19), 4 (condição do while), 5 (linhas 21–22), 6 (linha 24 + `i++`), 7 (saída). Arestas: (1,2) (2,3) (2,7) (3,4) (4,5) (4,6) (5,4) (6,2), **V(G) = 8 − 7 + 2 = 3**. Um teste para todas-arestas: `a = {2,1}`, `size = 2`. While 0, 1 e 2 vezes: {1,2}, {2,1} e {3,2,1}.
 
@@ -58,6 +95,18 @@ Com `|` (sem curto-circuito), os testes (A=V,B=F) e (A=F,B=V) satisfazem **condi
 - **Par def-uso:** uma definição e um uso que ela alcança **sem redefinição no caminho**.
 - **Todas-definições:** cada definição chega a **ao menos um** uso. **Todos-usos:** cada definição chega a **todos** os seus usos.
 - Exemplo `maximo`: `max` é definido nos nós 1 e 4 e usado em (3,4), (3,5) e 6, o que dá **6 pares**. `{3,5}` e `{5,3}` dão **100% de branches**, mas **não** todos-usos. O defeito `if (v[i] > v[0])` só é pego por `{1,5,2}` (par <4,(3,5)>). ***100% de branches no JaCoCo não garante todos-usos.***
+
+Os seis pares def-uso de `max` (definições nos nós 1 e 4; usos nas arestas (3,4) e (3,5), que saem do `if`, e no nó 6):
+
+| Par | O que acontece | Uma entrada que cobre |
+|---|---|---|
+| <1,(3,4)> | o max inicial perde a comparação | {3, 5} |
+| <1,(3,5)> | o max inicial vence a comparação | {5, 3} |
+| <1,6> | o max inicial chega ao return | {5, 3} |
+| <4,(3,4)> | um max novo perde a comparação seguinte | {1, 2, 3} |
+| <4,(3,5)> | um max novo vence a comparação seguinte | {1, 5, 2} |
+| <4,6> | um max novo chega ao return | {3, 5} |
+
 
 **Requisito não executável:** não existe entrada que o exercite (caminho inviável, combinação impossível). Por isso nenhuma ferramenta promete 100% em todo critério.
 

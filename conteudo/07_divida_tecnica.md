@@ -18,7 +18,16 @@ lista: 07_lista_aula09_divida_tecnica.pdf
 
 **Onde a metáfora quebra:** não se sabe o valor, a taxa nem o prazo; os juros só são cobrados **quando alguém mexe** naquele código (módulo congelado não cobra juros); não há credor; e existe o "calote" (descontinuar o sistema).
 
-**Tipos de dívida:** de **código** (duplicação, método longo, nome que engana), de **projeto e arquitetura** (acoplamento alto, camadas desrespeitadas), de **teste** (cobertura baixa, teste frágil, teste sem asserção), de **documentação** (decisão sem registro), de **dependência** (versão presa, biblioteca sem manutenção) e de **build e infraestrutura** (build manual, "só roda na máquina de um").
+**Tipos de dívida**
+
+| Tipo | Onde mora | Sintoma típico |
+|---|---|---|
+| Código | implementação | duplicação, método longo, nome que engana |
+| Projeto e arquitetura | estrutura dos módulos | acoplamento alto, camada que ninguém respeita |
+| Teste | suíte de teste | cobertura baixa, teste frágil, teste sem asserção |
+| Documentação | registro das decisões | documento desatualizado, decisão sem registro |
+| Dependência | bibliotecas de terceiros | versão presa, biblioteca sem manutenção |
+| Build e infraestrutura | pipeline e ambiente | build manual, ambiente que só roda na máquina de um |
 
 **Code smells** (Kent Beck, divulgados por Fowler em *Refactoring*, 1999, cap. 3): um **sintoma** na estrutura que sugere um problema mais fundo. O código compila e passa nos testes. **O cheiro não é diagnóstico**, cada um vem com uma refatoração associada.
 | Smell | O que se vê | Métrica |
@@ -66,6 +75,15 @@ No SonarQube, cada problema é Bug, Vulnerability ou **Code Smell** (este últim
 **Dívida autoadmitida:** `TODO`, `FIXME`, `HACK` (Potdar e Shihab, 2014: entre 2,4% e 31% dos arquivos). Comece o inventário por `grep -rnE "TODO|FIXME|HACK|XXX" src/` e transforme os achados em itens do backlog.
 
 **Medir: SQALE (Letouzey, 2012).** Estima-se o tempo de corrigir cada violação e soma-se tudo, chegando ao **esforço de remediação** (os "dias de dívida" do SonarQube). **Razão de dívida = remediação / desenvolvimento** (0,06 dia por linha): **A ≤ 5%**, B 5–10%, C 10–20%, D 20–50%, E > 50%.
+
+| Nota (SonarQube) | Razão de dívida = remediação / desenvolvimento |
+|---|---|
+| **A** | até 5% |
+| B | de 5% a 10% |
+| C | de 10% a 20% |
+| D | de 20% a 50% |
+| E | acima de 50% |
+
 **O que o número NÃO diz:** o esforço vem de uma **regra fixa** por tipo de violação, não da medição do seu time; a ferramenta **enxerga pouco de arquitetura**; duas bases com a mesma nota podem ter custos muito diferentes. **Use a tendência, não o valor absoluto.**
 
 **Gerenciar não é zerar.** Dívida zero é sintoma de investimento onde não precisava. A pergunta certa é **qual dívida está no caminho**: dívida em código que ninguém vai tocar não cobra juros.

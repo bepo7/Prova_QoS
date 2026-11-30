@@ -91,6 +91,22 @@ background:var(--card);border:1px solid var(--line);border-left:6px solid var(--
 .md em{color:var(--muted)}
 .md strong em,.md em strong{color:var(--fg)}
 .md blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--tc,var(--line));background:var(--ts,var(--code));border-radius:0 8px 8px 0}
+.fig{margin:16px 0;padding:14px 12px 10px;background:var(--ts,var(--code));border:1px solid var(--tm,var(--line));border-radius:12px;text-align:center;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.fig .n{fill:var(--card);stroke:var(--tc,#7c3aed);stroke-width:1.6}
+.fig .n.hot{fill:var(--tc,#7c3aed)}.fig .n.hot+text,.fig .n.hot+text+text{fill:var(--card)}
+.fig .n.s{stroke-dasharray:4 3}
+.fig .n.dev{fill:hsl(10 75% var(--Lsoft));stroke:hsl(10 70% var(--Ls))}
+.fig .n.tst{fill:hsl(215 80% var(--Lsoft));stroke:hsl(215 70% var(--Ls))}
+.fig .e{stroke:var(--muted);stroke-width:1.5;fill:none}
+.fig .e.vline{stroke-dasharray:5 5;opacity:.6}
+.fig .ah{fill:var(--muted)}
+.fig .t{fill:var(--fg);font:12.5px system-ui,sans-serif}.fig .t.b{font-weight:700;font-size:13.5px}
+.fig .lb{fill:var(--tc,var(--muted));font:italic 700 11.5px system-ui,sans-serif}
+.md h4{font-size:16px;margin:24px 0 6px;padding:6px 12px;border-radius:8px;background:var(--ts,var(--code));color:var(--tc,inherit);display:inline-block}
+.md table.dt td:not(:first-child),.md table.dt th:not(:first-child){text-align:center;min-width:34px}
+.md table.dt td:not(:first-child){font-weight:700;color:var(--tc,inherit)}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
 .pg{text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 14px;border-radius:999px;color:#fff;background:hsl(var(--h) 65% 48%)}
 .pg:hover{filter:brightness(1.1)}
@@ -269,6 +285,8 @@ aside.open{transform:none} main{margin-left:0;padding:calc(var(--top) + 14px) 12
 <li><strong>Falha (failure):</strong> <strong>inabilidade</strong> do sistema de realizar a função requerida (considerando desempenho). É o que <strong>aparece na saída</strong> para o usuário. Exemplo: a tela mostra 5.</li>
 </ul>
 <p>Engano → introduz um defeito → que, executado, produz um erro → que, propagado, gera uma falha.</p>
+<figure class="fig"><svg viewBox="0 0 730 95" width="730" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="125" y1="56.0" x2="202" y2="56.0" marker-end="url(#ah1)"/><text class="lb" x="163.5" y="50.0" text-anchor="middle">introduz</text><line class="e" x1="325" y1="56.0" x2="402" y2="56.0" marker-end="url(#ah1)"/><text class="lb" x="363.5" y="50.0" text-anchor="middle">executado</text><line class="e" x1="525" y1="56.0" x2="602" y2="56.0" marker-end="url(#ah1)"/><text class="lb" x="563.5" y="50.0" text-anchor="middle">propagado</text><rect class="n" x="5" y="30" width="120" height="52" rx="8"/><text class="t b" x="65.0" y="53.0" text-anchor="middle">Engano</text><text class="t" x="65.0" y="68.0" text-anchor="middle">ação humana</text><rect class="n" x="205" y="30" width="120" height="52" rx="8"/><text class="t b" x="265.0" y="53.0" text-anchor="middle">Defeito</text><text class="t" x="265.0" y="68.0" text-anchor="middle">no código</text><rect class="n" x="405" y="30" width="120" height="52" rx="8"/><text class="t b" x="465.0" y="53.0" text-anchor="middle">Erro</text><text class="t" x="465.0" y="68.0" text-anchor="middle">estado interno</text><rect class="n hot" x="605" y="30" width="120" height="52" rx="8"/><text class="t b" x="665.0" y="53.0" text-anchor="middle">Falha</text><text class="t" x="665.0" y="68.0" text-anchor="middle">na saída</text></svg><figcaption>Engano → defeito → erro → falha. O modelo RIP diz quando o defeito vira falha: alcançar (R), infectar (I) e propagar (P).</figcaption></figure>
+
 <p><strong>Exemplo <code>numZero</code></strong> (o <code>for</code> começa em <code>i = 1</code>, deveria começar em <code>0</code>):</p>
 <ul>
 <li><code>arr = [2,7,0]</code> → devolve 1 (correto). O defeito <strong>foi executado</strong> e o estado ficou incorreto (i começou em 1). Há <strong>erro</strong>, mas não <strong>falha</strong>.</li>
@@ -436,6 +454,9 @@ aside.open{transform:none} main{margin-left:0;padding:calc(var(--top) + 14px) 12
 <li><strong>Ligação com teste:</strong> V(G) é o tamanho do <strong>conjunto básico de caminhos</strong>. Cobri-lo garante que todo ramo foi executado. Mais complexidade significa mais casos de teste.</li>
 <li><strong>Limites:</strong> não distingue um <code>switch</code> plano de 15 casos de 15 <code>if</code> aninhados (os dois dão 16) e não enxerga complexidade de dados ou de nomes. A <strong>complexidade cognitiva</strong> (SonarQube) penaliza o aninhamento.</li>
 </ul>
+<p><strong>Exemplo da aula (grafo de fluxo de controle):</strong> nó = bloco de comandos executados em sequência; aresta = um desvio possível do fluxo.</p>
+<figure class="fig"><svg viewBox="0 0 240 170" width="240" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="108.0" y1="37.0" x2="73.4" y2="71.6" marker-end="url(#ah2)"/><text class="lb" x="96" y="55">V</text><line class="e" x1="132.0" y1="37.0" x2="166.6" y2="71.6" marker-end="url(#ah2)"/><text class="lb" x="156" y="55">F</text><line class="e" x1="72.0" y1="97.0" x2="106.6" y2="131.6" marker-end="url(#ah2)"/><line class="e" x1="168.0" y1="97.0" x2="133.4" y2="131.6" marker-end="url(#ah2)"/><circle class="n" cx="120" cy="25" r="17"/><text class="t b" x="120" y="29.5" text-anchor="middle">1</text><circle class="n" cx="60" cy="85" r="17"/><text class="t b" x="60" y="89.5" text-anchor="middle">2</text><circle class="n" cx="180" cy="85" r="17"/><text class="t b" x="180" y="89.5" text-anchor="middle">3</text><circle class="n" cx="120" cy="145" r="17"/><text class="t b" x="120" y="149.5" text-anchor="middle">4</text></svg><figcaption><code>if (x &gt; 0) a(); else b(); c();</code> → N = 4 nós, E = 4 arestas, P = 1. <b>V(G) = 4 − 4 + 2 = 2</b> = 1 decisão + 1. Caminhos independentes: 1-2-4 e 1-3-4.</figcaption></figure>
+
 <p><strong>Acoplamento</strong> (olha para <strong>fora</strong>: quanto depende dos outros). Do <strong>pior para o melhor</strong> (Constantine, Myers, Stevens):</p>
 <ol>
 <li><strong>Conteúdo:</strong> um módulo altera o interior do outro.</li>
@@ -495,12 +516,16 @@ aside.open{transform:none} main{margin-left:0;padding:calc(var(--top) + 14px) 12
 </tr>
 </tbody>
 </table>
+<figure class="fig"><svg viewBox="0 0 520 255" width="520" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="235.0" y1="39" x2="95.0" y2="75"/><line class="e" x1="235.0" y1="39" x2="375.0" y2="75"/><line class="e" x1="375.0" y1="109" x2="295.0" y2="145"/><line class="e" x1="375.0" y1="109" x2="455.0" y2="145"/><line class="e" x1="455.0" y1="179" x2="455.0" y2="215"/><rect class="n hot" x="180" y="5" width="110" height="34" rx="8"/><text class="t b" x="235.0" y="26.5" text-anchor="middle">Forma</text><rect class="n" x="40" y="75" width="110" height="34" rx="8"/><text class="t b" x="95.0" y="96.5" text-anchor="middle">Circulo</text><rect class="n" x="320" y="75" width="110" height="34" rx="8"/><text class="t b" x="375.0" y="96.5" text-anchor="middle">Poligono</text><rect class="n" x="240" y="145" width="110" height="34" rx="8"/><text class="t b" x="295.0" y="166.5" text-anchor="middle">Triangulo</text><rect class="n" x="400" y="145" width="110" height="34" rx="8"/><text class="t b" x="455.0" y="166.5" text-anchor="middle">Retangulo</text><rect class="n" x="400" y="215" width="110" height="34" rx="8"/><text class="t b" x="455.0" y="236.5" text-anchor="middle">Quadrado</text></svg><figcaption><b>DIT(Quadrado) = 3</b> (distância até a raiz Forma, que tem DIT 0). <b>NOC(Poligono) = 2</b> (filhas diretas). <b>NOC(Forma) = 2</b>: netas não contam.</figcaption></figure>
+
 <p>Não existe <strong>limiar universal</strong>: depende do domínio, da linguagem e do projeto. O uso defensável é comparar com a <strong>distribuição do próprio sistema</strong> e olhar os extremos. O número indica o que ler primeiro, e a decisão sai da leitura do código.</p>
 <p><strong>GQM, Goal-Question-Metric (Basili e Rombach)</strong>: primeiro a <strong>meta</strong>, depois as <strong>questões</strong> e só então as <strong>métricas</strong>. Se ninguém sabe a que questão a métrica responde, ela não é coletada.</p>
 <ul>
 <li>Gabarito da meta: <strong>Analisar</strong> ⟨objeto⟩ <strong>com o propósito de</strong> ⟨finalidade⟩ <strong>com respeito a</strong> ⟨foco de qualidade⟩ <strong>do ponto de vista de</strong> ⟨quem⟩ <strong>no contexto de</strong> ⟨onde⟩.</li>
 <li>O erro clássico é "ligar a ferramenta, coletar 60 métricas e montar um painel" sem pergunta associada.</li>
 </ul>
+<figure class="fig"><svg viewBox="0 0 585 200" width="585" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="300.0" y1="41" x2="110.0" y2="80"/><line class="e" x1="300.0" y1="41" x2="300.0" y2="80"/><line class="e" x1="300.0" y1="41" x2="490.0" y2="80"/><line class="e" x1="110.0" y1="116" x2="50.0" y2="160"/><line class="e" x1="110.0" y1="116" x2="170.0" y2="160"/><line class="e" x1="300.0" y1="116" x2="170.0" y2="160"/><line class="e" x1="300.0" y1="116" x2="290.0" y2="160"/><line class="e" x1="490.0" y1="116" x2="410.0" y2="160"/><line class="e" x1="490.0" y1="116" x2="530.0" y2="160"/><rect class="n hot" x="230" y="5" width="140" height="36" rx="8"/><text class="t b" x="300.0" y="27.5" text-anchor="middle">Meta</text><rect class="n" x="40" y="80" width="140" height="36" rx="8"/><text class="t b" x="110.0" y="102.5" text-anchor="middle">Questão 1</text><rect class="n" x="230" y="80" width="140" height="36" rx="8"/><text class="t b" x="300.0" y="102.5" text-anchor="middle">Questão 2</text><rect class="n" x="420" y="80" width="140" height="36" rx="8"/><text class="t b" x="490.0" y="102.5" text-anchor="middle">Questão 3</text><rect class="n s" x="0" y="160" width="100" height="32" rx="8"/><text class="t b" x="50.0" y="180.5" text-anchor="middle">Métrica A</text><rect class="n s" x="120" y="160" width="100" height="32" rx="8"/><text class="t b" x="170.0" y="180.5" text-anchor="middle">Métrica B</text><rect class="n s" x="240" y="160" width="100" height="32" rx="8"/><text class="t b" x="290.0" y="180.5" text-anchor="middle">Métrica C</text><rect class="n s" x="360" y="160" width="100" height="32" rx="8"/><text class="t b" x="410.0" y="180.5" text-anchor="middle">Métrica D</text><rect class="n s" x="480" y="160" width="100" height="32" rx="8"/><text class="t b" x="530.0" y="180.5" text-anchor="middle">Métrica E</text></svg><figcaption>GQM é de cima para baixo: meta → questões → métricas. Uma métrica pode responder a mais de uma questão (B), e métrica sem questão não é coletada.</figcaption></figure>
+
 <p><strong>Lei de Goodhart:</strong> <em>quando a medida vira meta, deixa de ser boa medida.</em> Exemplos: LOC por desenvolvedor, 100% de cobertura por decreto (testes sem asserção). Métricas descrevem o <strong>código</strong>, não as <strong>pessoas</strong>.</p>
 <p><strong>Ferramentas:</strong> SonarQube, PMD, Checkstyle, SpotBugs, CK, cloc/scc, JaCoCo, tudo no pipeline com quality gate.</p></div>
 <nav class="pager"><a class="pg prev" href="#res-03_inspecao" style="--h:272">← Aula 4</a><a class="pg next" href="#res-05_principios_teste" style="--h:188">Aulas 6 e 7 →</a></nav>
@@ -542,6 +567,8 @@ aside.open{transform:none} main{margin-left:0;padding:calc(var(--top) + 14px) 12
 <p><strong>Diagrama da aula:</strong> a <strong>técnica</strong> <em>usa</em> uma <strong>fonte de informação</strong> e <em>possui</em> <strong>critérios</strong> → os critérios <em>derivam</em> <strong>requisitos de teste</strong> → os requisitos são <em>usados para gerar</em> <strong>casos de teste</strong> → os casos são <em>usados para satisfazer</em> os requisitos.
 Exemplo estrutural: fonte = código; critério = todas-arestas; requisitos = cada aresta do grafo; casos = entradas que percorrem cada aresta.</p>
 <p><strong>Modelo V:</strong> cada fase de desenvolvimento <strong>planeja</strong> uma fase de teste.</p>
+<figure class="fig"><svg viewBox="0 0 640 250" width="640" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="180" y1="27.0" x2="457" y2="27.0" marker-end="url(#ah5)"/><text class="lb" x="318.5" y="21.0" text-anchor="middle">planejar</text><line class="e" x1="210" y1="77.0" x2="427" y2="77.0" marker-end="url(#ah5)"/><text class="lb" x="318.5" y="71.0" text-anchor="middle">planejar</text><line class="e" x1="240" y1="127.0" x2="397" y2="127.0" marker-end="url(#ah5)"/><text class="lb" x="318.5" y="121.0" text-anchor="middle">planejar</text><line class="e" x1="270" y1="177.0" x2="367" y2="177.0" marker-end="url(#ah5)"/><text class="lb" x="318.5" y="171.0" text-anchor="middle">planejar</text><rect class="n dev" x="20" y="10" width="160" height="34" rx="8"/><text class="t b" x="100.0" y="31.5" text-anchor="middle">Análise de requisitos</text><rect class="n tst" x="460" y="10" width="160" height="34" rx="8"/><text class="t b" x="540.0" y="31.5" text-anchor="middle">Teste de aceitação</text><rect class="n dev" x="50" y="60" width="160" height="34" rx="8"/><text class="t b" x="130.0" y="81.5" text-anchor="middle">Projeto arquitetural</text><rect class="n tst" x="430" y="60" width="160" height="34" rx="8"/><text class="t b" x="510.0" y="81.5" text-anchor="middle">Teste de sistema</text><rect class="n dev" x="80" y="110" width="160" height="34" rx="8"/><text class="t b" x="160.0" y="131.5" text-anchor="middle">Projeto detalhado</text><rect class="n tst" x="400" y="110" width="160" height="34" rx="8"/><text class="t b" x="480.0" y="131.5" text-anchor="middle">Teste de integração</text><rect class="n dev" x="110" y="160" width="160" height="34" rx="8"/><text class="t b" x="190.0" y="181.5" text-anchor="middle">Implementação</text><rect class="n tst" x="370" y="160" width="160" height="34" rx="8"/><text class="t b" x="450.0" y="181.5" text-anchor="middle">Teste de unidade</text><path class="e vline" d="M30,0 L320,240 L610,0"/></svg><figcaption>Modelo V: cada fase de desenvolvimento (esquerda) <b>planeja</b> a fase de teste do mesmo nível (direita). Quando o sistema evolui, entra o <b>teste de regressão</b>.</figcaption></figure>
+
 <table>
 <thead>
 <tr>
@@ -698,7 +725,48 @@ void testSoma() {
 </ul>
 <p><strong>Definição operacional:</strong> <em>dívida técnica é o que torna a próxima mudança mais cara do que precisaria ser.</em> O teste prático: <strong>existe uma forma conhecida e melhor que não foi adotada?</strong> Se ninguém sabe qual seria a melhor, é um problema em aberto. Se o custo não aparece em nenhuma mudança futura, a dívida não cobra juros.</p>
 <p><strong>Onde a metáfora quebra:</strong> não se sabe o valor, a taxa nem o prazo; os juros só são cobrados <strong>quando alguém mexe</strong> naquele código (módulo congelado não cobra juros); não há credor; e existe o "calote" (descontinuar o sistema).</p>
-<p><strong>Tipos de dívida:</strong> de <strong>código</strong> (duplicação, método longo, nome que engana), de <strong>projeto e arquitetura</strong> (acoplamento alto, camadas desrespeitadas), de <strong>teste</strong> (cobertura baixa, teste frágil, teste sem asserção), de <strong>documentação</strong> (decisão sem registro), de <strong>dependência</strong> (versão presa, biblioteca sem manutenção) e de <strong>build e infraestrutura</strong> (build manual, "só roda na máquina de um").</p>
+<p><strong>Tipos de dívida</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Onde mora</th>
+<th>Sintoma típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Código</td>
+<td>implementação</td>
+<td>duplicação, método longo, nome que engana</td>
+</tr>
+<tr>
+<td>Projeto e arquitetura</td>
+<td>estrutura dos módulos</td>
+<td>acoplamento alto, camada que ninguém respeita</td>
+</tr>
+<tr>
+<td>Teste</td>
+<td>suíte de teste</td>
+<td>cobertura baixa, teste frágil, teste sem asserção</td>
+</tr>
+<tr>
+<td>Documentação</td>
+<td>registro das decisões</td>
+<td>documento desatualizado, decisão sem registro</td>
+</tr>
+<tr>
+<td>Dependência</td>
+<td>bibliotecas de terceiros</td>
+<td>versão presa, biblioteca sem manutenção</td>
+</tr>
+<tr>
+<td>Build e infraestrutura</td>
+<td>pipeline e ambiente</td>
+<td>build manual, ambiente que só roda na máquina de um</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Code smells</strong> (Kent Beck, divulgados por Fowler em <em>Refactoring</em>, 1999, cap. 3): um <strong>sintoma</strong> na estrutura que sugere um problema mais fundo. O código compila e passa nos testes. <strong>O cheiro não é diagnóstico</strong>, cada um vem com uma refatoração associada.</p>
 <table>
 <thead>
@@ -829,8 +897,38 @@ void testSoma() {
 </ol>
 <p><strong>Custo de conviver:</strong> <strong>23%</strong> do tempo de desenvolvimento (Besker et al., 2019).</p>
 <p><strong>Dívida autoadmitida:</strong> <code>TODO</code>, <code>FIXME</code>, <code>HACK</code> (Potdar e Shihab, 2014: entre 2,4% e 31% dos arquivos). Comece o inventário por <code>grep -rnE "TODO|FIXME|HACK|XXX" src/</code> e transforme os achados em itens do backlog.</p>
-<p><strong>Medir: SQALE (Letouzey, 2012).</strong> Estima-se o tempo de corrigir cada violação e soma-se tudo, chegando ao <strong>esforço de remediação</strong> (os "dias de dívida" do SonarQube). <strong>Razão de dívida = remediação / desenvolvimento</strong> (0,06 dia por linha): <strong>A ≤ 5%</strong>, B 5–10%, C 10–20%, D 20–50%, E &gt; 50%.
-<strong>O que o número NÃO diz:</strong> o esforço vem de uma <strong>regra fixa</strong> por tipo de violação, não da medição do seu time; a ferramenta <strong>enxerga pouco de arquitetura</strong>; duas bases com a mesma nota podem ter custos muito diferentes. <strong>Use a tendência, não o valor absoluto.</strong></p>
+<p><strong>Medir: SQALE (Letouzey, 2012).</strong> Estima-se o tempo de corrigir cada violação e soma-se tudo, chegando ao <strong>esforço de remediação</strong> (os "dias de dívida" do SonarQube). <strong>Razão de dívida = remediação / desenvolvimento</strong> (0,06 dia por linha): <strong>A ≤ 5%</strong>, B 5–10%, C 10–20%, D 20–50%, E &gt; 50%.</p>
+<table>
+<thead>
+<tr>
+<th>Nota (SonarQube)</th>
+<th>Razão de dívida = remediação / desenvolvimento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>até 5%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>de 5% a 10%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>de 10% a 20%</td>
+</tr>
+<tr>
+<td>D</td>
+<td>de 20% a 50%</td>
+</tr>
+<tr>
+<td>E</td>
+<td>acima de 50%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>O que o número NÃO diz:</strong> o esforço vem de uma <strong>regra fixa</strong> por tipo de violação, não da medição do seu time; a ferramenta <strong>enxerga pouco de arquitetura</strong>; duas bases com a mesma nota podem ter custos muito diferentes. <strong>Use a tendência, não o valor absoluto.</strong></p>
 <p><strong>Gerenciar não é zerar.</strong> Dívida zero é sintoma de investimento onde não precisava. A pergunta certa é <strong>qual dívida está no caminho</strong>: dívida em código que ninguém vai tocar não cobra juros.</p>
 <ul>
 <li><strong>Registrar:</strong> no <strong>mesmo backlog</strong> das funcionalidades, dizendo o que está errado, qual mudança fica mais cara e o que se ganha ao pagar.</li>
@@ -1339,6 +1437,74 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <li><strong>Classes inválidas:</strong> <strong>um caso por classe, sozinha</strong>, por causa do <strong>mascaramento</strong>: o programa para no primeiro erro, e a validação da segunda classe inválida nunca roda. <em>Um caso de teste, um motivo de falha.</em></li>
 </ul>
 <p><strong>Exemplo do IMC</strong> (e-mail, peso, altura → faixa): 11 classes de entrada geraram <strong>8 casos</strong> (o 1º cobre as 4 válidas). <strong>Classes de saída</strong> (baixo peso, normal, sobrepeso, obesidade, obesidade grave) acrescentam casos. <em>Sem classe de saída, o teste acerta a validação e erra a regra de negócio.</em></p>
+<table>
+<thead>
+<tr>
+<th>Condição de entrada (IMC)</th>
+<th>Classes válidas</th>
+<th>Classes inválidas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamanho T do e-mail</td>
+<td>5 ≤ T ≤ 100 <strong>(1)</strong></td>
+<td>T &lt; 5 <strong>(2)</strong> e T &gt; 100 <strong>(3)</strong></td>
+</tr>
+<tr>
+<td>E-mail contém @</td>
+<td>sim <strong>(4)</strong></td>
+<td>não <strong>(5)</strong></td>
+</tr>
+<tr>
+<td>Peso P</td>
+<td>1,0 ≤ P ≤ 999,9 <strong>(6)</strong></td>
+<td>P &lt; 1,0 <strong>(7)</strong> e P &gt; 999,9 <strong>(8)</strong></td>
+</tr>
+<tr>
+<td>Altura A</td>
+<td>0,10 ≤ A ≤ 9,99 <strong>(9)</strong></td>
+<td>A &lt; 0,10 <strong>(10)</strong> e A &gt; 9,99 <strong>(11)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Onze classes numeradas: o número amarra a classe ao caso de teste.</em> Um caso cobre (1), (4), (6) e (9) juntas; cada inválida ganha um caso só para ela (7 casos), o que dá 8.</p>
+<table>
+<thead>
+<tr>
+<th>Classe de saída</th>
+<th>Caso de teste (e-mail; peso; altura)</th>
+<th>IMC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baixo peso (12)</td>
+<td>jose@dasilva.com; 40,0; 1,60</td>
+<td>15,6</td>
+</tr>
+<tr>
+<td>normal (13)</td>
+<td>jose@dasilva.com; 63,4; 1,60</td>
+<td>24,8</td>
+</tr>
+<tr>
+<td>sobrepeso (14)</td>
+<td>jose@dasilva.com; 71,5; 1,60</td>
+<td>27,9</td>
+</tr>
+<tr>
+<td>obesidade (15)</td>
+<td>jose@dasilva.com; 85,2; 1,60</td>
+<td>33,3</td>
+</tr>
+<tr>
+<td>obesidade grave (16)</td>
+<td>jose@dasilva.com; 150,6; 1,81</td>
+<td>46,0</td>
+</tr>
+</tbody>
+</table>
 <p><strong>O critério não enxerga a implementação.</strong> Uma implementação que compara o IMC <strong>valor a valor</strong> (<code>if (imc == 18.6)</code>) deixa buracos (entre 18,6 e 18,7) que <strong>nenhum caso derivado da especificação</strong> encontra, porque os mesmos casos servem para as duas implementações. Isso é trabalho para o <strong>teste estrutural</strong>.</p>
 <h3>Análise do valor limite</h3>
 <p>Exige casos <strong>nas fronteiras</strong> de cada classe. <strong>Complementa</strong> o particionamento, não o substitui: o particionamento diz <em>quais</em> classes existem e o valor limite diz <em>onde</em> escolher o valor dentro delas. <em>Defeito gosta de fronteira: é lá que mora a troca de <code>&lt;</code> por <code>≤</code>.</em></p>
@@ -1376,6 +1542,48 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Peso</th>
+<th>Classe</th>
+<th>Por que está na lista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0,9</td>
+<td>inválida</td>
+<td>logo abaixo do limite inferior</td>
+</tr>
+<tr>
+<td><strong>1,0</strong></td>
+<td>válida</td>
+<td>o limite inferior</td>
+</tr>
+<tr>
+<td>1,1</td>
+<td>válida</td>
+<td>logo acima do limite inferior</td>
+</tr>
+<tr>
+<td>999,8</td>
+<td>válida</td>
+<td>logo abaixo do limite superior</td>
+</tr>
+<tr>
+<td><strong>999,9</strong></td>
+<td>válida</td>
+<td>o limite superior</td>
+</tr>
+<tr>
+<td>1000,0</td>
+<td>inválida</td>
+<td>logo acima do limite superior</td>
+</tr>
+</tbody>
+</table>
+<p><em>Seis valores para uma condição que o particionamento cobria com três.</em></p>
 <h3>Tabela de decisão (grafo causa-efeito)</h3>
 <p>Particionamento e valor limite olham <strong>um campo de cada vez</strong>. Quando a <strong>ação depende da combinação</strong> de condições, usa-se a tabela de decisão. Todas as combinações dão <strong>2ⁿ</strong> (n condições).</p>
 <ol>
@@ -1384,7 +1592,283 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <li><strong>Juntar as colunas que não mudam a ação.</strong> O <strong>traço (–)</strong> marca uma <strong>condição que não importa</strong> naquela regra.</li>
 <li><strong>Cada regra (coluna) vira um caso de teste</strong>, com valores concretos.</li>
 </ol>
-<p>Exemplo do frete (expressa → integral; ≥ 200 <strong>e</strong> assinante → grátis; só uma das duas → metade; nenhuma → integral): <strong>8 combinações, 5 regras, 5 casos</strong>.</p>
+<p><strong>As partes da tabela:</strong> <strong>condição</strong> = cada linha de cima, uma pergunta de sim ou não sobre a entrada; <strong>ação</strong> = cada linha de baixo, o que o sistema faz; <strong>regra</strong> = cada coluna, uma combinação de respostas com as ações que ela dispara. O <strong>X</strong> marca a ação que a regra dispara e o <strong>traço (–)</strong> marca a condição que ali não importa. <em>A tabela é a regra de negócio em forma testável: uma coluna, um caso de teste.</em></p>
+<h4>Exemplo da aula: política de frete (RF-07)</h4>
+<blockquote>
+<p>A loja dá <strong>frete grátis</strong> para pedido de <strong>200 reais ou mais</strong> feito por <strong>assinante</strong>. Quando <strong>só uma</strong> das duas condições é atendida, o frete sai pela <strong>metade</strong>. Pedido abaixo de 200 reais, de cliente não assinante, paga frete <strong>integral</strong>. <strong>Entrega expressa</strong> paga frete <strong>integral</strong>, qualquer que seja o pedido ou o cliente.</p>
+</blockquote>
+<p><strong>Passo 1: separar condições e ações.</strong> Condições: C1 pedido de 200 ou mais, C2 cliente assinante, C3 entrega expressa. Ações: A1 frete grátis, A2 frete com metade do preço, A3 frete integral.</p>
+<p><strong>Passo 2: enumerar todas as combinações</strong> (3 condições → 2³ = 8 colunas, nenhuma fica de fora)</p>
+<table class="dt">
+<thead>
+<tr>
+<th></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C3</strong> entrega expressa</td>
+<td>S</td>
+<td>S</td>
+<td>S</td>
+<td>S</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>C1</strong> pedido de 200 ou mais</td>
+<td>S</td>
+<td>S</td>
+<td>N</td>
+<td>N</td>
+<td>S</td>
+<td>S</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>C2</strong> cliente assinante</td>
+<td>S</td>
+<td>N</td>
+<td>S</td>
+<td>N</td>
+<td>S</td>
+<td>N</td>
+<td>S</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>A1</strong> frete grátis</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>X</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A2</strong> frete com metade do preço</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>X</td>
+<td>X</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A3</strong> frete integral</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td>X</td>
+<td></td>
+<td></td>
+<td></td>
+<td>X</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Passo 3: juntar o que não muda a ação.</strong> As colunas 1 a 4 disparam a mesma ação e só diferem no que ali não importa, então viram a regra R1, com traço em C1 e C2.</p>
+<table class="dt">
+<thead>
+<tr>
+<th></th>
+<th>R1</th>
+<th>R2</th>
+<th>R3</th>
+<th>R4</th>
+<th>R5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C3</strong> entrega expressa</td>
+<td>S</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>C1</strong> pedido de 200 ou mais</td>
+<td>–</td>
+<td>S</td>
+<td>S</td>
+<td>N</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>C2</strong> cliente assinante</td>
+<td>–</td>
+<td>S</td>
+<td>N</td>
+<td>S</td>
+<td>N</td>
+</tr>
+<tr>
+<td><strong>A1</strong> frete grátis</td>
+<td></td>
+<td>X</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A2</strong> frete com metade do preço</td>
+<td></td>
+<td></td>
+<td>X</td>
+<td>X</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>A3</strong> frete integral</td>
+<td>X</td>
+<td></td>
+<td></td>
+<td></td>
+<td>X</td>
+</tr>
+</tbody>
+</table>
+<p><em>Oito combinações, cinco regras, cinco casos de teste.</em></p>
+<p><strong>Passo 4: cada regra vira um caso de teste.</strong> A regra responde S ou N; o caso precisa de um <strong>valor concreto</strong> em cada campo.</p>
+<table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Pedido</th>
+<th>Cliente</th>
+<th>Entrega</th>
+<th>Esperado</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT1</td>
+<td>80,00</td>
+<td>não assinante</td>
+<td>expressa</td>
+<td>frete integral</td>
+<td>R1</td>
+</tr>
+<tr>
+<td>CT2</td>
+<td>250,00</td>
+<td>assinante</td>
+<td>padrão</td>
+<td>frete grátis</td>
+<td>R2</td>
+</tr>
+<tr>
+<td>CT3</td>
+<td>250,00</td>
+<td>não assinante</td>
+<td>padrão</td>
+<td>metade do preço</td>
+<td>R3</td>
+</tr>
+<tr>
+<td>CT4</td>
+<td>80,00</td>
+<td>assinante</td>
+<td>padrão</td>
+<td>metade do preço</td>
+<td>R4</td>
+</tr>
+<tr>
+<td>CT5</td>
+<td>80,00</td>
+<td>não assinante</td>
+<td>padrão</td>
+<td>frete integral</td>
+<td>R5</td>
+</tr>
+</tbody>
+</table>
+<p>Em CT1, os dois traços de R1 viraram 80 reais e "não assinante" por escolha de quem testa. <em>Dá para dizer qual regra cada caso cobre.</em></p>
+<h4>Exercício da aula: matrícula</h4>
+<blockquote>
+<p>O sistema aceita a inscrição quando o aluno <strong>cumpriu o pré-requisito</strong>, <strong>há vaga</strong> e <strong>não há choque de horário</strong>. Sem vaga (com as outras duas atendidas), o aluno vai para a <strong>lista de espera</strong>. Com choque de horário, a inscrição é <strong>recusada</strong>. Sem o pré-requisito, a inscrição é <strong>recusada</strong>.</p>
+</blockquote>
+<table class="dt">
+<thead>
+<tr>
+<th></th>
+<th>R1</th>
+<th>R2</th>
+<th>R3</th>
+<th>R4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pré-requisito cumprido</td>
+<td>S</td>
+<td>S</td>
+<td>S</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Sem choque de horário</td>
+<td>S</td>
+<td>S</td>
+<td>N</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Há vaga</td>
+<td>S</td>
+<td>N</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Matrícula efetivada</td>
+<td>X</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Lista de espera</td>
+<td></td>
+<td>X</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Recusa por choque de horário</td>
+<td></td>
+<td></td>
+<td>X</td>
+<td></td>
+</tr>
+<tr>
+<td>Recusa por pré-requisito</td>
+<td></td>
+<td></td>
+<td></td>
+<td>X</td>
+</tr>
+</tbody>
+</table>
+<p><em>Oito combinações, quatro regras. A ordem das condições segue a precedência:</em> sem pré-requisito, nada mais importa.</p>
 <ul>
 <li><strong>Compensa</strong> quando a ação depende da combinação de 2+ condições, o requisito está em prosa ou é preciso rastrear qual regra cada caso cobre.</li>
 <li><strong>Não compensa</strong> quando as condições têm muitos valores (vira classe de equivalência) ou são muitas (10 condições = 1024 colunas).</li>
@@ -1497,18 +1981,100 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 </code></pre>
 <ul>
 <li>Os testes <code>jogar(1,3)</code>, <code>jogar(3,1)</code> e <code>jogar(4,1)</code> dão <strong>100% das linhas</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>Linhas executadas</th>
+<th>Cobertura acumulada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jogar(1, 3)</code></td>
+<td>01 02 03 04 06 07 10</td>
+<td>70%</td>
+</tr>
+<tr>
+<td><code>jogar(3, 1)</code></td>
+<td>01 02 03 04 05 10</td>
+<td>80%</td>
+</tr>
+<tr>
+<td><code>jogar(4, 1)</code></td>
+<td>01 02 08 09 10</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<ul>
 <li>A <strong>linha é uma medida frágil</strong>: muda com a <strong>formatação</strong> (o mesmo teste dá 70% com 10 linhas e 85,7% com 7, se o <code>else</code> for para a mesma linha). O requisito precisa vir de algo que a formatação não muda: <strong>o grafo</strong>.</li>
 </ul>
 <p><strong>Grafo de fluxo de controle (GFC):</strong> <strong>nó</strong> = bloco de comandos que sempre executam juntos; <strong>aresta</strong> = passagem possível do controle; <strong>nó de decisão</strong> = mais de uma saída. No <code>for</code>, inicialização, condição e incremento viram três nós. O <strong><code>else</code> é aresta, não comando</strong> (as linhas 06 e 08 do Jokenpo não viram nó).</p>
 <ul>
 <li>GFC do Jokenpo: nós 1, 2, 3, 4, 5, 7, 9, 10 (8 nós) e arestas (1,2) (2,3) (2,9) (3,4) (3,10) (4,5) (4,7) (5,10) (7,10) (9,10) (10 arestas). <strong>V(G) = 10 − 8 + 2 = 4.</strong></li>
 </ul>
+<figure class="fig"><svg viewBox="0 0 320 355" width="320" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="170.0" y1="42.0" x2="170.0" y2="61.0" marker-end="url(#ah6)"/><line class="e" x1="157.1" y1="91.1" x2="114.4" y2="127.6" marker-end="url(#ah6)"/><text class="lb" x="141" y="110">V</text><line class="e" x1="180.9" y1="93.1" x2="257.8" y2="185.4" marker-end="url(#ah6)"/><text class="lb" x="226" y="140">F</text><line class="e" x1="100.0" y1="157.0" x2="100.0" y2="181.0" marker-end="url(#ah6)"/><text class="lb" x="106" y="170">V</text><path class="e" d="M114.2,149.3 Q215,215 176.9,312.3" marker-end="url(#ah6)"/><text class="lb" x="181" y="225">F</text><line class="e" x1="89.0" y1="213.0" x2="57.3" y2="250.5" marker-end="url(#ah6)"/><text class="lb" x="78" y="232">V</text><line class="e" x1="110.4" y1="213.5" x2="138.4" y2="249.9" marker-end="url(#ah6)"/><text class="lb" x="131" y="232">F</text><line class="e" x1="60.1" y1="272.8" x2="153.1" y2="321.2" marker-end="url(#ah6)"/><line class="e" x1="155.0" y1="281.2" x2="164.4" y2="311.8" marker-end="url(#ah6)"/><line class="e" x1="259.6" y1="213.5" x2="181.6" y2="314.9" marker-end="url(#ah6)"/><circle class="n" cx="170" cy="25" r="17"/><text class="t b" x="170" y="29.5" text-anchor="middle">1</text><circle class="n" cx="170" cy="80" r="17"/><text class="t b" x="170" y="84.5" text-anchor="middle">2</text><circle class="n" cx="100" cy="140" r="17"/><text class="t b" x="100" y="144.5" text-anchor="middle">3</text><circle class="n" cx="270" cy="200" r="17"/><text class="t b" x="270" y="204.5" text-anchor="middle">9</text><circle class="n" cx="100" cy="200" r="17"/><text class="t b" x="100" y="204.5" text-anchor="middle">4</text><circle class="n" cx="45" cy="265" r="17"/><text class="t b" x="45" y="269.5" text-anchor="middle">5</text><circle class="n" cx="150" cy="265" r="17"/><text class="t b" x="150" y="269.5" text-anchor="middle">7</text><circle class="n" cx="170" cy="330" r="17"/><text class="t b" x="170" y="334.5" text-anchor="middle">10</text></svg><figcaption>GFC do Jokenpo (por decisão): 8 nós, 10 arestas, <b>V(G) = 10 − 8 + 2 = 4</b>. Os 3 testes de 100% de linhas não passam pela aresta (3,10): falta o empate <code>jogar(1,1)</code>.</figcaption></figure>
+
 <p><strong>Critérios de fluxo de controle</strong></p>
 <ul>
 <li><strong>Todos-nós (comandos):</strong> cada nó executado ao menos uma vez. É o que a cobertura de linhas tenta medir.</li>
 <li><strong>Todas-arestas (decisões):</strong> cada aresta percorrida, ou seja, <strong>cada decisão sai pelos dois lados</strong>. No Jokenpo, os 3 testes deixam <strong>(3,10)</strong> sem passar e falta o <strong>empate <code>jogar(1,1)</code></strong>. <strong>Todas-arestas inclui todos-nós</strong> (o contrário não vale).</li>
 <li><strong>Condições:</strong> <strong>cada condição</strong> de uma decisão composta assume V e F. Atenção ao <strong>curto-circuito</strong> do Java (<code>&amp;&amp;</code>, <code>||</code>): em <code>jogar(-2, 4)</code> as outras três condições nem são avaliadas, então <strong>cada condição falsa da linha 02 precisa de um teste só para ela</strong>. No Jokenpo, são 8 testes: (1,3), (3,1), (1,1), (4,1), (−2,4), (1,−2), (1,4), (1,2).</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>Entrada</th>
+<th>O que ele acrescenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>papel perde para tesoura</td>
+<td>(1, 3)</td>
+<td>4.1 falsa e 4.2 falsa</td>
+</tr>
+<tr>
+<td>tesoura ganha de papel</td>
+<td>(3, 1)</td>
+<td>4.2 verdadeira</td>
+</tr>
+<tr>
+<td>empate</td>
+<td>(1, 1)</td>
+<td>3 falsa</td>
+</tr>
+<tr>
+<td>escolha inválida</td>
+<td>(4, 1)</td>
+<td>2.2 falsa</td>
+</tr>
+<tr>
+<td>jogador 1 negativo</td>
+<td>(−2, 4)</td>
+<td>2.1 falsa</td>
+</tr>
+<tr>
+<td>jogador 2 negativo</td>
+<td>(1, −2)</td>
+<td>2.3 falsa</td>
+</tr>
+<tr>
+<td>jogador 2 acima de 3</td>
+<td>(1, 4)</td>
+<td>2.4 falsa</td>
+</tr>
+<tr>
+<td>papel ganha de pedra</td>
+<td>(1, 2)</td>
+<td>4.1 verdadeira</td>
+</tr>
+</tbody>
+</table>
+<p><em>Os quatro de todas-arestas e mais quatro, um por condição</em> (2.1 a 2.4 são as quatro condições da linha 02; 4.1 e 4.2, as duas da linha 04).</p>
 <table>
 <thead>
 <tr>
@@ -1540,6 +2106,44 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <li><strong>Todos-caminhos:</strong> o critério mais forte, mas <strong>com laço não há conjunto finito</strong> (cada volta a mais é um caminho novo).</li>
 <li><strong>Teste de laços:</strong> o laço <strong>não executa, executa 1 vez e executa mais de 1 vez</strong>. Se há máximo: também <strong>max−1, max e max+1</strong>. É o valor limite aplicado ao número de voltas.</li>
 </ul>
+<p>Exemplo da aula, laço do somatório com max = 3:</p>
+<table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Entrada</th>
+<th>Caminho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>não executa</td>
+<td>n = 0</td>
+<td>1-2-4</td>
+</tr>
+<tr>
+<td>executa uma vez</td>
+<td>n = 1</td>
+<td>1-2-3-2-4</td>
+</tr>
+<tr>
+<td>mais de uma vez, e max − 1</td>
+<td>n = 2</td>
+<td>1-2-3-2-3-2-4</td>
+</tr>
+<tr>
+<td>max</td>
+<td>n = 3</td>
+<td>1-2-3-2-3-2-3-2-4</td>
+</tr>
+<tr>
+<td>max + 1</td>
+<td>n = 4</td>
+<td>1-2-3-2-3-2-3-2-3-2-4</td>
+</tr>
+</tbody>
+</table>
+<p><em>Cinco caminhos no lugar de infinitos.</em></p>
 <p><strong>Exemplo da inserção</strong> (ordenação): nós 1 (linha 16 + <code>i = 1</code>), 2 (<code>i &lt; size</code>), 3 (linhas 18–19), 4 (condição do while), 5 (linhas 21–22), 6 (linha 24 + <code>i++</code>), 7 (saída). Arestas: (1,2) (2,3) (2,7) (3,4) (4,5) (4,6) (5,4) (6,2), <strong>V(G) = 8 − 7 + 2 = 3</strong>. Um teste para todas-arestas: <code>a = {2,1}</code>, <code>size = 2</code>. While 0, 1 e 2 vezes: {1,2}, {2,1} e {3,2,1}.</p>
 <p><strong>Caminho básico (McCabe):</strong> reduz os caminhos aos <strong>independentes</strong> (cada um traz <strong>ao menos uma aresta nova</strong>). Quantos? <strong>V(G) = E − N + 2 = decisões binárias + 1.</strong> Escolha um caminho base e <strong>troque a saída de uma decisão por vez</strong>. O conjunto <strong>não é único</strong> e <strong>sempre cobre todos-nós e todas-arestas</strong>.</p>
 <ul>
@@ -1554,6 +2158,48 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <li><strong>Todas-definições:</strong> cada definição chega a <strong>ao menos um</strong> uso. <strong>Todos-usos:</strong> cada definição chega a <strong>todos</strong> os seus usos.</li>
 <li>Exemplo <code>maximo</code>: <code>max</code> é definido nos nós 1 e 4 e usado em (3,4), (3,5) e 6, o que dá <strong>6 pares</strong>. <code>{3,5}</code> e <code>{5,3}</code> dão <strong>100% de branches</strong>, mas <strong>não</strong> todos-usos. O defeito <code>if (v[i] &gt; v[0])</code> só é pego por <code>{1,5,2}</code> (par &lt;4,(3,5)&gt;). <strong><em>100% de branches no JaCoCo não garante todos-usos.</em></strong></li>
 </ul>
+<p>Os seis pares def-uso de <code>max</code> (definições nos nós 1 e 4; usos nas arestas (3,4) e (3,5), que saem do <code>if</code>, e no nó 6):</p>
+<table>
+<thead>
+<tr>
+<th>Par</th>
+<th>O que acontece</th>
+<th>Uma entrada que cobre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;1,(3,4)&gt;</td>
+<td>o max inicial perde a comparação</td>
+<td>{3, 5}</td>
+</tr>
+<tr>
+<td>&lt;1,(3,5)&gt;</td>
+<td>o max inicial vence a comparação</td>
+<td>{5, 3}</td>
+</tr>
+<tr>
+<td>&lt;1,6&gt;</td>
+<td>o max inicial chega ao return</td>
+<td>{5, 3}</td>
+</tr>
+<tr>
+<td>&lt;4,(3,4)&gt;</td>
+<td>um max novo perde a comparação seguinte</td>
+<td>{1, 2, 3}</td>
+</tr>
+<tr>
+<td>&lt;4,(3,5)&gt;</td>
+<td>um max novo vence a comparação seguinte</td>
+<td>{1, 5, 2}</td>
+</tr>
+<tr>
+<td>&lt;4,6&gt;</td>
+<td>um max novo chega ao return</td>
+<td>{3, 5}</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Requisito não executável:</strong> não existe entrada que o exercite (caminho inviável, combinação impossível). Por isso nenhuma ferramenta promete 100% em todo critério.</p>
 <p><strong>JaCoCo</strong> (Java Code Coverage): <strong>instrumenta o bytecode</strong> durante os testes, sem mexer no fonte. Gera HTML, XML e CSV (EclEmma é o JaCoCo no Eclipse). <code>mvn clean test</code> gera <code>target/site/jacoco/index.html</code>.</p>
 <table>
@@ -1618,6 +2264,30 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <ul>
 <li>Hipótese: <strong>s / S = n / N</strong> → <strong>N = n × S / s</strong> (defeitos reais estimados). <strong>Restantes = N − n.</strong></li>
 <li>Exemplo: S = 10, s = 8, n = 24 → N = 24 × 10 / 8 = <strong>30</strong>, e restam <strong>6</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Semeados</th>
+<th>Reais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No programa</td>
+<td>S = 10 (conhecido)</td>
+<td>N = ? (desconhecido)</td>
+</tr>
+<tr>
+<td>Encontrados pelos testes</td>
+<td>s = 8</td>
+<td>n = 24</td>
+</tr>
+</tbody>
+</table>
+<p>s / S = 8 / 10 = 80% dos semeados. Se os testes acharam 80% dos reais também, N = 24 / 0,8 = 30, e ainda há 30 − 24 = 6 no código.</p>
+<ul>
 <li><strong>A hipótese:</strong> semeados e reais precisam ter <strong>a mesma chance de serem encontrados</strong>. Semeado fácil demais faz s/S ficar alto e N ficar baixo (subestima); semeado difícil demais faz o contrário.</li>
 <li><strong>n = 0 não significa zero defeitos</strong>: os testes não detectaram, o que é diferente de não existir. (Dijkstra de novo.) Se s = 0, a conta nem existe.</li>
 <li>Limites: depende de semeados parecidos com os reais, é imprecisa com poucos reais, semear à mão é caro (e é preciso remover depois) e vários defeitos na mesma versão interferem uns nos outros. <strong>A mutação automatiza a ideia: um defeito por versão, gerado por regra.</strong></li>
@@ -1680,13 +2350,202 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 </tbody>
 </table>
 <p>ROR no Jokenpo inteiro: 7 operadores relacionais × 5 = <strong>35 mutantes</strong>. Só a linha 02 dá 4 × 5 = <strong>20</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>Operadores relacionais</th>
+<th>Mutantes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>02</td>
+<td><code>&gt;</code>, <code>&lt;=</code>, <code>&gt;</code> e <code>&lt;=</code></td>
+<td>4 × 5 = 20</td>
+</tr>
+<tr>
+<td>03</td>
+<td><code>!=</code></td>
+<td>1 × 5 = 5</td>
+</tr>
+<tr>
+<td>04</td>
+<td><code>==</code> e <code>==</code></td>
+<td>2 × 5 = 10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>7 ocorrências</td>
+<td><strong>35</strong></td>
+</tr>
+</tbody>
+</table>
+<h4>Exercício da aula: ROR em <code>jogador1 &gt; 0</code> (linha 02), contra os 8 testes de condições</h4>
+<table>
+<thead>
+<tr>
+<th>Mutante</th>
+<th>Resultado</th>
+<th>Morto por</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jogador1 &lt; 0</code></td>
+<td>morto</td>
+<td>(1, 3), (3, 1), (1, 1) e (1, 2)</td>
+</tr>
+<tr>
+<td><code>jogador1 &lt;= 0</code></td>
+<td>morto</td>
+<td>os mesmos quatro</td>
+</tr>
+<tr>
+<td><code>jogador1 &gt;= 0</code></td>
+<td><strong>vivo</strong></td>
+<td>nenhum</td>
+</tr>
+<tr>
+<td><code>jogador1 == 0</code></td>
+<td>morto</td>
+<td>os mesmos quatro</td>
+</tr>
+<tr>
+<td><code>jogador1 != 0</code></td>
+<td><strong>vivo</strong></td>
+<td>nenhum</td>
+</tr>
+</tbody>
+</table>
+<p><em>Três mortos e dois vivos.</em> Os vivos não são equivalentes, então faltam testes:</p>
+<table>
+<thead>
+<tr>
+<th>Mutante</th>
+<th>Teste novo</th>
+<th>Original</th>
+<th>Mutante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jogador1 &gt;= 0</code></td>
+<td><code>jogar(0, 1)</code></td>
+<td>−1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>jogador1 != 0</code></td>
+<td><code>jogar(-1, 1)</code></td>
+<td>−1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Contas de escore</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Gerados</th>
+<th>Mortos</th>
+<th>Equiv.</th>
+<th>Escore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROR em <code>jogador1 &gt; 0</code>, oito testes</td>
+<td>5</td>
+<td>3</td>
+<td>0</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>O mesmo, mais (0, 1) e (−1, 1)</td>
+<td>5</td>
+<td>5</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>ROR na linha 02 inteira, oito testes</td>
+<td>20</td>
+<td>17</td>
+<td>0</td>
+<td>85%</td>
+</tr>
+<tr>
+<td>Linha 02, mais (0, 1), (−1, 1) e (1, 0)</td>
+<td>20</td>
+<td>20</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Custo e redução:</strong> cada mutante roda a suíte, e um sistema pode ter dezenas de milhares. Para reduzir: <strong>mutação seletiva</strong> (poucos operadores), <strong>amostragem</strong>, rodar <strong>só os testes que executam a linha mutada</strong> e parar no primeiro que falha (o PIT faz isso) e restringir às classes importantes. <strong>No Google</strong>, os mutantes vivos aparecem como comentário na revisão de código, <strong>só nas linhas alteradas</strong>.</p>
 <p><strong>PIT (pitest.org):</strong> muta o <strong>bytecode</strong> (sem recompilar), mede a cobertura antes e roda só os testes que cobrem cada linha mutada. Precisa do <code>pitest-junit5-plugin</code> para enxergar o JUnit 5. Roda com <code>mvn clean test-compile org.pitest:pitest-maven:mutationCoverage</code>, fora da fase <code>test</code>, e gera <code>target/pit-reports/index.html</code>.</p>
 <ul>
-<li>Mutadores padrão: <strong>CONDITIONALS_BOUNDARY</strong> (<code>&lt;</code> vira <code>&lt;=</code>), <strong>NEGATE_CONDITIONALS</strong> (<code>==</code> vira <code>!=</code>), <strong>MATH</strong> (<code>+</code> vira <code>-</code>), <strong>INCREMENTS</strong> (<code>i++</code> vira <code>i--</code>), <strong>INVERT_NEGS</strong>, <strong>VOID_METHOD_CALLS</strong> (apaga a chamada) e <strong>Retornos</strong> (0, false, null...).</li>
-<li><strong>Mutation Coverage</strong> considera <strong>todos</strong> os mutantes gerados; <strong>Test Strength</strong> considera só os mutantes <strong>executados por algum teste</strong>.</li>
-<li><strong>Cuidados:</strong> só roda com todos os testes passando; mutante em <strong>laço infinito</strong> estoura o tempo e <strong>conta como morto</strong>; mutante em linha <strong>não executada</strong> conta como não morto (falta cobertura, não asserção); um <strong>teste instável mata mutante por acaso</strong>; o <strong>escore só se compara com o mesmo conjunto de mutadores</strong> (DEFAULTS 83%, STRONGER 85%, ALL 90% com os mesmos testes).</li>
+<li>Mutadores padrão do PIT:</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Mutador</th>
+<th>O que faz</th>
+<th>Operador clássico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CONDITIONALS_BOUNDARY</td>
+<td><code>&lt;</code> vira <code>&lt;=</code>, <code>&gt;</code> vira <code>&gt;=</code>, e o contrário</td>
+<td>ROR, na fronteira</td>
+</tr>
+<tr>
+<td>NEGATE_CONDITIONALS</td>
+<td><code>==</code> vira <code>!=</code>, <code>&lt;</code> vira <code>&gt;=</code>, e assim por diante</td>
+<td>ROR</td>
+</tr>
+<tr>
+<td>MATH</td>
+<td><code>+</code> vira <code>-</code>, <code>*</code> vira <code>/</code>, e outros</td>
+<td>AOR</td>
+</tr>
+<tr>
+<td>INCREMENTS</td>
+<td><code>i++</code> vira <code>i--</code></td>
+<td>AOR</td>
+</tr>
+<tr>
+<td>INVERT_NEGS</td>
+<td><code>-x</code> vira <code>x</code></td>
+<td>troca de sinal</td>
+</tr>
+<tr>
+<td>VOID_METHOD_CALLS</td>
+<td>apaga a chamada de um método void</td>
+<td>SDL</td>
+</tr>
+<tr>
+<td>Retornos</td>
+<td>troca o valor devolvido por 0, false, true, vazio ou null</td>
+<td>sem par clássico</td>
+</tr>
+<tr>
+<td>- <strong>Mutation Coverage</strong> considera <strong>todos</strong> os mutantes gerados; <strong>Test Strength</strong> considera só os mutantes <strong>executados por algum teste</strong>.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>- <strong>Cuidados:</strong> só roda com todos os testes passando; mutante em <strong>laço infinito</strong> estoura o tempo e <strong>conta como morto</strong>; mutante em linha <strong>não executada</strong> conta como não morto (falta cobertura, não asserção); um <strong>teste instável mata mutante por acaso</strong>; o <strong>escore só se compara com o mesmo conjunto de mutadores</strong> (DEFAULTS 83%, STRONGER 85%, ALL 90% com os mesmos testes).</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Cobertura × escore no Jokenpo</strong></p>
 <table>
 <thead>
@@ -1791,10 +2650,88 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 </ol>
 <p><strong>O gate mede o que mede (Goodhart/Strathern):</strong> a cobertura como meta gera <strong>teste que executa e não confere</strong>. O escore como meta tem a brecha dos <strong>operadores escolhidos e dos equivalentes</strong>. <em>Dois gates que medem coisas diferentes fecham mais brechas que um. O gate não substitui ler o teste.</em></p>
 <p><strong>Ordem dos passos:</strong> <strong>o barato vem antes</strong> (testes 10 s → JaCoCo 3 s → PIT 14 s → Sonar 32 s; Checkstyle em segundos e <strong>primeiro</strong>). O erro aparece cedo e o resto nem roda. Em projeto grande o PIT leva horas, então roda só nas classes alteradas ou fora da PR (à noite).</p>
+<figure class="fig"><svg viewBox="0 0 825 90" width="825" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="125" y1="50.0" x2="147" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="270" y1="50.0" x2="292" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="415" y1="50.0" x2="437" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="560" y1="50.0" x2="582" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="705" y1="50.0" x2="727" y2="50.0" marker-end="url(#ah7)"/><rect class="n" x="5" y="25" width="120" height="50" rx="8"/><text class="t b" x="65.0" y="47.0" text-anchor="middle">Checkstyle</text><text class="t" x="65.0" y="62.0" text-anchor="middle">segundos</text><rect class="n" x="150" y="25" width="120" height="50" rx="8"/><text class="t b" x="210.0" y="47.0" text-anchor="middle">Compilar e testar</text><text class="t" x="210.0" y="62.0" text-anchor="middle">10 s</text><rect class="n" x="295" y="25" width="120" height="50" rx="8"/><text class="t b" x="355.0" y="47.0" text-anchor="middle">Gate JaCoCo</text><text class="t" x="355.0" y="62.0" text-anchor="middle">3 s</text><rect class="n" x="440" y="25" width="120" height="50" rx="8"/><text class="t b" x="500.0" y="47.0" text-anchor="middle">Gate PIT</text><text class="t" x="500.0" y="62.0" text-anchor="middle">14 s</text><rect class="n" x="585" y="25" width="120" height="50" rx="8"/><text class="t b" x="645.0" y="47.0" text-anchor="middle">Gate Sonar</text><text class="t" x="645.0" y="62.0" text-anchor="middle">32 s</text><rect class="n hot" x="730" y="25" width="90" height="50" rx="8"/><text class="t b" x="775.0" y="47.0" text-anchor="middle">merge</text><text class="t" x="775.0" y="62.0" text-anchor="middle">+ .jar</text></svg><figcaption>Ordem do pipeline: o passo barato vem antes. Se um passo falha, os seguintes nem rodam e a PR fica barrada (com proteção de branch).</figcaption></figure>
+
 <p><strong>Análise estática</strong> (sem executar, baseada em regras): <strong>Checkstyle</strong> (convenção: chaves, nomes, tamanho de linha), <strong>SpotBugs</strong> (padrões de defeito no bytecode, possível NPE), <strong>PMD</strong> (código morto, catch vazio, complexidade) e <strong>SonarQube</strong> (tudo isso, com histórico e quality gate).</p>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>O que procura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checkstyle</td>
+<td>violações de convenção de código: chaves, nomes, tamanho de linha</td>
+</tr>
+<tr>
+<td>SpotBugs</td>
+<td>padrões de defeito no bytecode, como possível NullPointerException</td>
+</tr>
+<tr>
+<td>PMD</td>
+<td>más práticas: código morto, bloco catch vazio, complexidade alta</td>
+</tr>
+<tr>
+<td>SonarQube</td>
+<td>todas as anteriores e mais, com histórico e quality gate</td>
+</tr>
+</tbody>
+</table>
 <p><strong>SonarQube no pipeline:</strong> o <strong>scanner</strong> (<code>mvn sonar:sonar</code>) roda no pipeline, analisa o código e <strong>lê o relatório do JaCoCo</strong>. <strong>Ele não roda os testes nem o PIT</strong> (sem <code>mvn test</code> antes, a cobertura aparece <strong>zero</strong>). O <strong>servidor</strong> guarda as análises, aplica o gate e comenta na PR (SonarQube Cloud é gratuito para projeto público). O token fica em <strong>Secrets</strong>, nunca no código.</p>
 <ul>
 <li><strong>Quality gate "Sonar way"</strong> (sobre o <strong>código novo</strong>): notas de confiabilidade, segurança e manutenibilidade <strong>A</strong>; security hotspots revisados <strong>100%</strong>; cobertura <strong>≥ 80%</strong>; duplicação <strong>≤ 3%</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Condição sobre o código novo (Sonar way)</th>
+<th>Limiar</th>
+<th>PR 5 do jokenpo-ci</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota de confiabilidade (bugs)</td>
+<td>A</td>
+<td><strong>C</strong></td>
+<td><strong>reprovada</strong></td>
+</tr>
+<tr>
+<td>Nota de segurança (vulnerabilidades)</td>
+<td>A</td>
+<td>A</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Nota de manutenibilidade (dívida)</td>
+<td>A</td>
+<td>A</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Security hotspots revisados</td>
+<td>100%</td>
+<td>100%</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Cobertura</td>
+<td>ao menos 80%</td>
+<td>100%</td>
+<td>ok</td>
+</tr>
+<tr>
+<td>Linhas duplicadas</td>
+<td>no máximo 3%</td>
+<td>0%</td>
+<td>ok</td>
+</tr>
+</tbody>
+</table>
+<ul>
 <li><strong>Código novo:</strong> o gate olha só o que mudou desde uma referência (na PR, a diferença para a main). <strong>A dívida antiga não barra, mas também não pode crescer.</strong></li>
 </ul>
 <p><strong>Integração × entrega × implantação contínuas</strong></p>
@@ -1939,6 +2876,94 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <li><strong>Justificativa boa cita o sistema e a consequência da falha.</strong> "Segurança é fundamental em qualquer sistema" não sustenta nada. <em>Se toda característica ficou Alta, nenhuma decisão foi tomada.</em></li>
 <li><strong>Do nível ao requisito verificável:</strong> desempenho ("95% das páginas em ≤ 3 s com 100 usuários", verificado por teste de carga); segurança ("bloqueio por 15 min após 5 tentativas", teste de sistema); confiabilidade ("se o pagamento falhar o pedido não se perde", mock que falha); manutenibilidade ("nenhuma classe nova com V(G) &gt; 30", quality gate).</li>
 </ul>
+<p>Exemplo da aula, uma loja online como a SauceDemo:</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Nível</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adequação funcional</td>
+<td>Alta</td>
+<td>total errado no carrinho vira cobrança errada</td>
+</tr>
+<tr>
+<td>Desempenho</td>
+<td>Média</td>
+<td>lentidão perde venda, mas a compra se completa</td>
+</tr>
+<tr>
+<td>Compatibilidade</td>
+<td>Baixa</td>
+<td>integra apenas com o meio de pagamento</td>
+</tr>
+<tr>
+<td>Capacidade de interação</td>
+<td>Alta</td>
+<td>cliente que não conclui a compra vai embora</td>
+</tr>
+<tr>
+<td>Confiabilidade</td>
+<td>Alta</td>
+<td>loja fora do ar não vende</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Crítica</td>
+<td>guarda dados pessoais e de pagamento</td>
+</tr>
+<tr>
+<td>Manutenibilidade</td>
+<td>Média</td>
+<td>promoções mudam, o fluxo de compra muda pouco</td>
+</tr>
+<tr>
+<td>Flexibilidade</td>
+<td>Baixa</td>
+<td>roda em um único ambiente, o navegador</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Não se aplica</td>
+<td>falha não põe pessoas em perigo</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Requisito verificável</th>
+<th>Como verificar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desempenho</td>
+<td>95% das páginas abrem em até 3 s com 100 usuários</td>
+<td>teste de carga</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>após 5 tentativas erradas, o login bloqueia por 15 min</td>
+<td>teste de sistema</td>
+</tr>
+<tr>
+<td>Confiabilidade</td>
+<td>se o pagamento falhar, o pedido não se perde</td>
+<td>mock que falha (Aula 13)</td>
+</tr>
+<tr>
+<td>Manutenibilidade</td>
+<td>nenhuma classe nova com V(G) acima de 30</td>
+<td>quality gate (Aula 24)</td>
+</tr>
+</tbody>
+</table>
 <h3>Aula 28: Qualidade do processo e maturidade</h3>
 <p><strong>O processo influencia o produto.</strong> Melhorar o processo melhora o produto <strong>antes de ele existir</strong>. Processo de software é o conjunto de atividades, métodos, práticas e tecnologias para desenvolver e manter software (CMMI). Precisa ser documentado, compreendido e seguido, e pode ser definido, gerenciado, medido e melhorado.</p>
 <table>
@@ -1979,8 +3004,74 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <li><strong>Capaz:</strong> é <strong>estável e atende ao requisito</strong>.</li>
 <li>Carro (25–90 min): nem estável nem capaz. Ônibus fretado (35–39): estável e capaz. <strong>A pé (120–125): estável, mas não capaz.</strong></li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Chegar ao Fundão em até 40 min</th>
+<th>Tempos observados</th>
+<th>Estável?</th>
+<th>Capaz?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carro</td>
+<td>25 a 90 min</td>
+<td>não</td>
+<td>não</td>
+</tr>
+<tr>
+<td>Ônibus fretado</td>
+<td>35 a 39 min</td>
+<td>sim</td>
+<td><strong>sim</strong></td>
+</tr>
+<tr>
+<td>A pé</td>
+<td>120 a 125 min</td>
+<td>sim</td>
+<td><strong>não</strong></td>
+</tr>
+</tbody>
+</table>
 <p><strong>Modelo de maturidade:</strong> define <strong>as características</strong> que os processos devem ter, <strong>um caminho</strong> para implantar o que falta e <strong>um método de avaliação</strong>. <em>O modelo diz <strong>o que</strong> fazer; o <strong>como</strong> fica com a organização</em>, e por isso <strong>pode ser usado com métodos ágeis</strong> (Scrum diz como trabalhar e o CMMI diz o que precisa estar presente).</p>
 <p><strong>CMMI</strong> (Capability Maturity Model Integration): SW-CMM 1.0 em 1991, CMMI em 2000, hoje mantido pela <strong>ISACA</strong> (v3.0, 2023). Organização: categoria → área de capacidade → área de prática → prática. Categorias: <strong>Fazendo</strong> (requisitos, V&amp;V, revisão por pares), <strong>Gerenciando</strong> (estimativas, planejamento, riscos), <strong>Disponibilizando</strong> (gerência de configuração, análise de causas) e <strong>Melhorando</strong> (gestão de processos, desempenho e medição).</p>
+<table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Objetivo</th>
+<th>Exemplos de áreas de prática</th>
+<th>Onde vimos na disciplina</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fazendo</td>
+<td>produzir e entregar</td>
+<td>Requisitos, Verificação e Validação, Revisão por Pares</td>
+<td>V&amp;V (Aula 3 e as técnicas de teste), revisão por pares (Aula 4, inspeção)</td>
+</tr>
+<tr>
+<td>Gerenciando</td>
+<td>planejar e gerenciar</td>
+<td>Estimativas, Planejamento, Riscos</td>
+<td>planejamento (Aula 10, plano de teste)</td>
+</tr>
+<tr>
+<td>Disponibilizando</td>
+<td>apoiar a entrega</td>
+<td>Gerenciamento de Configuração, Análise de Causas</td>
+<td>gerência de configuração (Aula 24, repositório e pipeline)</td>
+</tr>
+<tr>
+<td>Melhorando</td>
+<td>manter e melhorar</td>
+<td>Gestão de Processos, Gestão de Desempenho e Medição</td>
+<td>medição (Aula 5, métricas e GQM)</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -3927,7 +5018,7 @@ lista.size();
 <details><summary>Ver resolução</summary><div class="ans md"><p><strong>(a)</strong> Condições: <strong>C1</strong> o livro é de consulta local? <strong>C2</strong> o leitor tem multa pendente? <strong>C3</strong> o leitor já tem três livros emprestados?
 Ações: <strong>A1</strong> negar (livro de consulta), <strong>A2</strong> negar por multa, <strong>A3</strong> negar por limite, <strong>A4</strong> realizar o empréstimo.</p>
 <p><strong>(b)</strong> São 2³ = 8 combinações, reduzidas a <strong>4 regras</strong>. A ordem das condições segue a precedência.</p>
-<table>
+<table class="dt">
 <thead>
 <tr>
 <th></th>

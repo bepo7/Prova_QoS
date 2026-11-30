@@ -42,10 +42,31 @@ lista: 14_lista_aula24_ci_cd.pdf
 
 **Ordem dos passos:** **o barato vem antes** (testes 10 s → JaCoCo 3 s → PIT 14 s → Sonar 32 s; Checkstyle em segundos e **primeiro**). O erro aparece cedo e o resto nem roda. Em projeto grande o PIT leva horas, então roda só nas classes alteradas ou fora da PR (à noite).
 
+<figure class="fig"><svg viewBox="0 0 825 90" width="825" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" x1="125" y1="50.0" x2="147" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="270" y1="50.0" x2="292" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="415" y1="50.0" x2="437" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="560" y1="50.0" x2="582" y2="50.0" marker-end="url(#ah7)"/><line class="e" x1="705" y1="50.0" x2="727" y2="50.0" marker-end="url(#ah7)"/><rect class="n" x="5" y="25" width="120" height="50" rx="8"/><text class="t b" x="65.0" y="47.0" text-anchor="middle">Checkstyle</text><text class="t" x="65.0" y="62.0" text-anchor="middle">segundos</text><rect class="n" x="150" y="25" width="120" height="50" rx="8"/><text class="t b" x="210.0" y="47.0" text-anchor="middle">Compilar e testar</text><text class="t" x="210.0" y="62.0" text-anchor="middle">10 s</text><rect class="n" x="295" y="25" width="120" height="50" rx="8"/><text class="t b" x="355.0" y="47.0" text-anchor="middle">Gate JaCoCo</text><text class="t" x="355.0" y="62.0" text-anchor="middle">3 s</text><rect class="n" x="440" y="25" width="120" height="50" rx="8"/><text class="t b" x="500.0" y="47.0" text-anchor="middle">Gate PIT</text><text class="t" x="500.0" y="62.0" text-anchor="middle">14 s</text><rect class="n" x="585" y="25" width="120" height="50" rx="8"/><text class="t b" x="645.0" y="47.0" text-anchor="middle">Gate Sonar</text><text class="t" x="645.0" y="62.0" text-anchor="middle">32 s</text><rect class="n hot" x="730" y="25" width="90" height="50" rx="8"/><text class="t b" x="775.0" y="47.0" text-anchor="middle">merge</text><text class="t" x="775.0" y="62.0" text-anchor="middle">+ .jar</text></svg><figcaption>Ordem do pipeline: o passo barato vem antes. Se um passo falha, os seguintes nem rodam e a PR fica barrada (com proteção de branch).</figcaption></figure>
+
+
 **Análise estática** (sem executar, baseada em regras): **Checkstyle** (convenção: chaves, nomes, tamanho de linha), **SpotBugs** (padrões de defeito no bytecode, possível NPE), **PMD** (código morto, catch vazio, complexidade) e **SonarQube** (tudo isso, com histórico e quality gate).
+
+| Ferramenta | O que procura |
+|---|---|
+| Checkstyle | violações de convenção de código: chaves, nomes, tamanho de linha |
+| SpotBugs | padrões de defeito no bytecode, como possível NullPointerException |
+| PMD | más práticas: código morto, bloco catch vazio, complexidade alta |
+| SonarQube | todas as anteriores e mais, com histórico e quality gate |
+
 
 **SonarQube no pipeline:** o **scanner** (`mvn sonar:sonar`) roda no pipeline, analisa o código e **lê o relatório do JaCoCo**. **Ele não roda os testes nem o PIT** (sem `mvn test` antes, a cobertura aparece **zero**). O **servidor** guarda as análises, aplica o gate e comenta na PR (SonarQube Cloud é gratuito para projeto público). O token fica em **Secrets**, nunca no código.
 - **Quality gate "Sonar way"** (sobre o **código novo**): notas de confiabilidade, segurança e manutenibilidade **A**; security hotspots revisados **100%**; cobertura **≥ 80%**; duplicação **≤ 3%**.
+
+| Condição sobre o código novo (Sonar way) | Limiar | PR 5 do jokenpo-ci | Resultado |
+|---|---|---|---|
+| Nota de confiabilidade (bugs) | A | **C** | **reprovada** |
+| Nota de segurança (vulnerabilidades) | A | A | ok |
+| Nota de manutenibilidade (dívida) | A | A | ok |
+| Security hotspots revisados | 100% | 100% | ok |
+| Cobertura | ao menos 80% | 100% | ok |
+| Linhas duplicadas | no máximo 3% | 0% | ok |
+
 - **Código novo:** o gate olha só o que mudou desde uma referência (na PR, a diferença para a main). **A dívida antiga não barra, mas também não pode crescer.**
 
 **Integração × entrega × implantação contínuas**

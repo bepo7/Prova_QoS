@@ -46,7 +46,7 @@ def alts_to_html(text: str) -> str:
         if buf:
             out.append("")
             out.append('<ol class="alts">' + "".join(
-                f'<li><span class="alt-l">{l})</span> {md_inline(t)}</li>' for l, t in buf) + "</ol>")
+                f'<li data-l="{l}" tabindex="0" role="button"><span class="alt-l">{l})</span> {md_inline(t)}</li>' for l, t in buf) + "</ol>")
             out.append("")
             buf.clear()
 
@@ -113,7 +113,10 @@ def parse(path: Path):
     for block in re.split(r"\n### ", "\n" + lista)[1:]:
         head, _, rest = block.partition("\n")
         enun, _, resp = rest.partition("\n>>>")
-        questions.append({"id": head.strip(), "q": md(alts_to_html(enun.strip())), "a": md(resp.strip())})
+        m = re.match(r"\*\*\(([a-e])\)", resp.strip())
+        has_alts = re.search(r"^\(a\) ", enun, re.M)
+        questions.append({"id": head.strip(), "q": md(alts_to_html(enun.strip())), "a": md(resp.strip()),
+                          "ans": m.group(1) if (m and has_alts) else ""})
     return {"slug": path.stem, "title": title, "meta": meta, "resumo": md(resumo), "questions": questions}
 
 
@@ -206,11 +209,12 @@ def build():
         for q in t["questions"]:
             total += 1
             qid = f'{t["slug"]}-{q["id"]}'
-            qs.append(f'''<div class="q" id="q-{html.escape(qid)}" data-q="{html.escape(qid)}">
+            ans = f' data-ans="{q["ans"]}"' if q["ans"] else ""
+            qs.append(f'''<div class="q" id="q-{html.escape(qid)}" data-q="{html.escape(qid)}"{ans}>
 <div class="qhead"><span class="qn">{html.escape(q["id"])}</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md">{q["q"]}</div>
-<details><summary>Ver resolução</summary><div class="ans md">{q["a"]}</div></details>
+<details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md">{q["a"]}</div></details>
 </div>''')
         lista_link = files_links(t["meta"]["lista"], "listas")
         sec_lis.append(f'''<article class="topic" id="lis-{t["slug"]}" data-lis="{t["slug"]}" style="--h:{t["h"]}">
@@ -379,6 +383,17 @@ font-size:13px;line-height:1.4;box-shadow:0 8px 24px #0005;opacity:0;transform:t
 ol.alts{list-style:none;padding-left:4px}
 ol.alts li{margin:5px 0;padding:4px 10px;border-radius:8px;background:var(--code)}
 .alt-l{font-weight:800;color:var(--tc);margin-right:4px}
+.q[data-ans] ol.alts li{cursor:pointer;border:1.5px solid transparent;transition:.12s}
+.q[data-ans]:not(.answered) ol.alts li:hover{border-color:var(--tc);background:var(--ts)}
+.q.answered ol.alts li{cursor:default;opacity:.55}
+.q.answered ol.alts li.right{opacity:1;border-color:var(--ok);background:var(--ok-soft)}
+.q.answered ol.alts li.wrong{opacity:1;border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+ol.alts li.right::after{content:" ✓ correta";font-weight:700;color:var(--ok);font-size:13px}
+ol.alts li.wrong::after{content:" ✗ sua resposta";font-weight:700;color:var(--bad);font-size:13px}
+.verdict{display:none;margin-top:10px;font-weight:800;padding:8px 14px;border-radius:10px}
+.q.answered .verdict{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}.verdict.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.verdict button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:2px 10px;cursor:pointer;font-weight:600;font-size:12.5px}
 details{margin:10px 0 6px}
 summary{cursor:pointer;color:var(--tc);font-weight:700;font-size:14px;user-select:none;display:inline-block;padding:5px 14px;border:1.5px solid var(--tc);border-radius:999px}
 summary:hover,details[open] summary{background:var(--tc);color:var(--card)}
@@ -435,7 +450,7 @@ aside.open{transform:none} main{margin-left:0;padding:calc(var(--top) + 14px) 12
 </section>
 
 <section class="part" id="listas">
-<div class="parthead"><span class="big">✏️</span><div><h1>3 · Listas de exercícios</h1><p>%%TOTAL%% questões com resolução escondida. Responda, abra a resolução e marque ✓ (acertei) ou ✗ (revisar). As marcações ficam salvas neste navegador.</p></div></div>
+<div class="parthead"><span class="big">✏️</span><div><h1>3 · Listas de exercícios</h1><p>%%TOTAL%% questões com resolução escondida. Nas de múltipla escolha, clique na alternativa: a resolução abre dizendo se você acertou, e a questão é marcada ✓ ou ✗ sozinha. Nas discursivas, responda, abra a resolução e marque ✓ (acertei) ou ✗ (revisar). As marcações ficam salvas neste navegador.</p></div></div>
 <div class="toolbar">
 <button onclick="toggleAll(true)">Abrir todas as resoluções</button>
 <button onclick="toggleAll(false)">Fechar todas</button>
@@ -472,7 +487,30 @@ qs.forEach(q=>q.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{const v=b.clas
 function toggleAll(o){document.querySelectorAll('#listas details').forEach(d=>d.open=o)}
 let filt=false;function onlyBad(){filt=!filt;qs.forEach(q=>q.style.display=filt&&marks[q.dataset.q]!=='bad'?'none':'');
   const b=document.getElementById('fbad');b.textContent=filt?'Mostrar todas':'Só as marcadas ✗';b.classList.toggle('on',filt)}
-function resetMarks(){if(confirm('Apagar todas as marcações?')){marks={};save();paint()}}
+function resetMarks(){if(confirm('Apagar todas as marcações?')){marks={};picks={};save();savePicks();qs.forEach(q=>q.dataset.ans&&showPick(q,null));paint()}}
+// clique na alternativa
+const PKEY='prova-qos-picks';
+let picks={};try{picks=JSON.parse(localStorage.getItem(PKEY)||'{}')}catch(e){}
+function savePicks(){try{localStorage.setItem(PKEY,JSON.stringify(picks))}catch(e){}}
+function showPick(q,l){
+  const lis=q.querySelectorAll('ol.alts li'),v=q.querySelector('.verdict'),a=q.dataset.ans;
+  lis.forEach(li=>li.classList.remove('right','wrong'));
+  if(!l){q.classList.remove('answered');v.className='verdict';v.innerHTML='';return}
+  q.classList.add('answered');
+  lis.forEach(li=>{if(li.dataset.l===a)li.classList.add('right');else if(li.dataset.l===l)li.classList.add('wrong')});
+  const ok=l===a;v.className='verdict '+(ok?'ok':'bad');
+  v.innerHTML=(ok?`✅ Acertou! A resposta é (${a}).`:`❌ Errou: você marcou (${l}), a certa é (${a}).`)+' <button type="button">Tentar de novo</button>';
+  v.querySelector('button').onclick=()=>{delete picks[q.dataset.q];savePicks();delete marks[q.dataset.q];save();showPick(q,null);q.querySelector('details').open=false;paint()};
+}
+qs.filter(q=>q.dataset.ans).forEach(q=>{
+  if(picks[q.dataset.q])showPick(q,picks[q.dataset.q]);
+  q.querySelectorAll('ol.alts li').forEach(li=>{
+    const go=()=>{if(q.classList.contains('answered'))return;const l=li.dataset.l;
+      picks[q.dataset.q]=l;savePicks();marks[q.dataset.q]=l===q.dataset.ans?'ok':'bad';save();
+      showPick(q,l);q.querySelector('details').open=true;paint()};
+    li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+  });
+});
 // menu no celular
 document.getElementById('menu').onclick=()=>side.classList.toggle('open');
 side.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));

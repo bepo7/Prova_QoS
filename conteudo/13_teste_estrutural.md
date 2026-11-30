@@ -59,7 +59,7 @@ public int jogar(int jogador1, int jogador2) {
 *Os quatro de todas-arestas e mais quatro, um por condição* (2.1 a 2.4 são as quatro condições da linha 02; 4.1 e 4.2, as duas da linha 04).
 
 
-| Critério | Requisitos para `if (A \|\| B)` |
+| Critério | Requisitos para <code>if (A &#124;&#124; B)</code> |
 |---|---|
 | Decisões | (A \|\| B) verdadeira e falsa |
 | Condições | A V e F, B V e F |

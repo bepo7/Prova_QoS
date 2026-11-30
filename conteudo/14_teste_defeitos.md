@@ -48,7 +48,7 @@ Inserir defeitos artificiais (**mutantes**, cada um com **uma única alteração
 |---|---|---|
 | **AOR** | troca operador **aritmético** | `-` vira `+` |
 | **ROR** | troca operador **relacional** (6: `< <= > >= == !=`); cada ocorrência gera **5** mutantes | `> 0` vira `>= 0` |
-| **COR** | troca operador **lógico** | `&&` vira `\|\|` |
+| **COR** | troca operador **lógico** | <code>&amp;&amp;</code> vira <code>&#124;&#124;</code> |
 | **SDL** | **apaga** um comando | `retorno = 1;` some |
 | **SVR** | troca uma variável por outra do mesmo tipo | `jogador1 != retorno` |
 | AMC / IOD / PCI (OO) | muda o modificador de acesso / apaga o método sobrescrito / insere cast | `private` vira `public` |

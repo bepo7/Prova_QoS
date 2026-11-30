@@ -4014,7 +4014,8 @@ public int somaPares(int[] v) {
 </div><div class="q" id="q-04_metricas-Q11" data-q="04_metricas-Q11">
 <div class="qhead"><span class="qn">Q11</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
-<div class="md"><pre><code class="language-java">public String conceito(int nota) {
+<div class="md"><p>Considere o método abaixo.</p>
+<pre><code class="language-java">public String conceito(int nota) {
     String c = &quot;C&quot;;
     if (nota &gt;= 9) {
         c = &quot;A&quot;;
@@ -4039,18 +4040,8 @@ public int somaPares(int[] v) {
 <li><code>return c</code></li>
 </ol>
 <p><strong>Arestas:</strong> 1→2, 1→3, 2→5, 3→4, 3→5, 4→5, 5→6, 5→7, 6→7.</p>
-<pre><code>        1
-       / \
-      2   3
-      |  / \
-      | 4   |
-       \|  /
-        5
-       / \
-      6   |
-       \ /
-        7
-</code></pre>
+<figure class="fig"><svg viewBox="0 0 320 385" width="320" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ahq11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" data-e="1-2" x1="147.2" y1="36.2" x2="94.3" y2="82.5" marker-end="url(#ahq11)"/><text class="lb" x="126" y="60">V</text><line class="e" data-e="1-3" x1="172.8" y1="36.2" x2="225.7" y2="82.5" marker-end="url(#ahq11)"/><text class="lb" x="206" y="60">F</text><path class="e" data-e="2-5" d="M78.2,111.9 Q70,190 142.6,222.3" marker-end="url(#ahq11)"/><line class="e" data-e="3-4" x1="231.6" y1="109.8" x2="209.4" y2="148.5" marker-end="url(#ahq11)"/><text class="lb" x="226" y="130">V</text><path class="e" data-e="3-5" d="M246.2,110.8 Q275,185 177.7,223.1" marker-end="url(#ahq11)"/><text class="lb" x="244" y="174">F</text><line class="e" data-e="4-5" x1="191.1" y1="179.5" x2="170.0" y2="213.8" marker-end="url(#ahq11)"/><line class="e" data-e="5-6" x1="148.0" y1="242.0" x2="108.4" y2="281.6" marker-end="url(#ahq11)"/><text class="lb" x="134" y="262">V</text><path class="e" data-e="5-7" d="M170.7,243.2 Q225,310 175.1,348.4" marker-end="url(#ahq11)"/><text class="lb" x="198" y="302">F</text><line class="e" data-e="6-7" x1="107.0" y1="307.0" x2="146.6" y2="346.6" marker-end="url(#ahq11)"/><g class="nd" tabindex="0" role="button" aria-label="Nó 1: Nó 1 · início + 1ª decisão" data-tip="Nó 1 · início + 1ª decisão" data-code="String c = &quot;C&quot;;&#10;if (nota &gt;= 9)"><circle class="n" data-n="1" cx="160" cy="25" r="17"/><text class="t b" x="160" y="29.5" text-anchor="middle">1</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 2: Nó 2 · saída V do nó 1" data-tip="Nó 2 · saída V do nó 1" data-code="c = &quot;A&quot;;"><circle class="n" data-n="2" cx="80" cy="95" r="17"/><text class="t b" x="80" y="99.5" text-anchor="middle">2</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 3: Nó 3 · saída F do nó 1 · decisão" data-tip="Nó 3 · saída F do nó 1 · decisão" data-code="else if (nota &gt;= 7)"><circle class="n" data-n="3" cx="240" cy="95" r="17"/><text class="t b" x="240" y="99.5" text-anchor="middle">3</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 4: Nó 4 · saída V do nó 3" data-tip="Nó 4 · saída V do nó 3" data-code="c = &quot;B&quot;;"><circle class="n" data-n="4" cx="200" cy="165" r="17"/><text class="t b" x="200" y="169.5" text-anchor="middle">4</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 5: Nó 5 · onde os caminhos do 1º if se juntam · decisão" data-tip="Nó 5 · onde os caminhos do 1º if se juntam · decisão" data-code="if (nota &lt; 5)"><circle class="n" data-n="5" cx="160" cy="230" r="17"/><text class="t b" x="160" y="234.5" text-anchor="middle">5</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 6: Nó 6 · saída V do nó 5" data-tip="Nó 6 · saída V do nó 5" data-code="c = &quot;R&quot;;"><circle class="n" data-n="6" cx="95" cy="295" r="17"/><text class="t b" x="95" y="299.5" text-anchor="middle">6</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 7: Nó 7 · fim" data-tip="Nó 7 · fim" data-code="return c;"><circle class="n" data-n="7" cx="160" cy="360" r="17"/><text class="t b" x="160" y="364.5" text-anchor="middle">7</text></g></svg><figcaption>GFC de <code>conceito</code>: 7 nós, 9 arestas, <b>V(G) = 9 − 7 + 2 = 4</b>. Passe o mouse (ou toque) num nó para ver o código dele.</figcaption></figure>
+
 <p><strong>(b)</strong> E = 9, N = 7, P = 1 → V(G) = 9 − 7 + 2 = <strong>4</strong>. Pontos de decisão: <code>nota &gt;= 9</code>, <code>nota &gt;= 7</code> e <code>nota &lt; 5</code> = 3, então 3 + 1 = <strong>4</strong>. As duas contas batem.</p>
 <p><strong>(c)</strong> Base de 4 caminhos:</p>
 <table>

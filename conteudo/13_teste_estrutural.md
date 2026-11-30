@@ -70,7 +70,27 @@ Com `|` (sem curto-circuito), os testes (A=V,B=F) e (A=F,B=V) satisfazem **condi
 - **Todos-caminhos:** o critério mais forte, mas **com laço não há conjunto finito** (cada volta a mais é um caminho novo).
 - **Teste de laços:** o laço **não executa, executa 1 vez e executa mais de 1 vez**. Se há máximo: também **max−1, max e max+1**. É o valor limite aplicado ao número de voltas.
 
-Exemplo da aula, laço do somatório com max = 3:
+#### Exemplo da aula: teste de laços no somatório (max = 3)
+
+O slide mostra o grafo de 4 nós e a tabela de caminhos. Um código compatível com esse grafo, supondo que a especificação limita o laço a **no máximo 3 voltas** (max = 3):
+
+```java
+int somatorio(int n) {     // soma 1 + 2 + ... + n
+    int soma = 0;          // nó 1
+    int i = 1;             // nó 1
+    while (i <= n) {       // nó 2 (decisão: volta de novo?)
+        soma = soma + i;   // nó 3 (corpo)
+        i++;               // nó 3
+    }
+    return soma;           // nó 4
+}
+```
+
+- **Todos-caminhos é impossível:** 1-2-4, 1-2-3-2-4, 1-2-3-2-3-2-4… cada volta a mais é um caminho novo, e eles não acabam.
+- **O teste de laços escolhe as voltas pelas fronteiras**, como o valor limite: 0, 1, mais de 1 e, havendo máximo, max − 1, max e max + 1.
+- **n = 4 (max + 1)** testa o que acontece quando se pede **uma volta além do permitido**. É ali que mora o defeito de fronteira (`<` trocado por `<=` na condição do laço).
+
+<figure class="fig loopfig" data-paths='{"0":"1-2-4","1":"1-2-3-2-4","2":"1-2-3-2-3-2-4","3":"1-2-3-2-3-2-3-2-4","4":"1-2-3-2-3-2-3-2-3-2-4"}'><svg viewBox="0 0 290 215" width="290" role="img" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><line class="e" data-e="1-2" x1="120.0" y1="47.0" x2="120.0" y2="86.0" marker-end="url(#ah8)"/><path class="e" data-e="2-3" d="M133.2,94.2 Q175,60 215.3,93.0" marker-end="url(#ah8)"/><text class="lb" x="181" y="82">V</text><path class="e" data-e="3-2" d="M216.8,115.8 Q175,150 134.7,117.0" marker-end="url(#ah8)"/><line class="e" data-e="2-4" x1="120.0" y1="122.0" x2="120.0" y2="166.0" marker-end="url(#ah8)"/><text class="lb" x="126" y="145">F</text><g class="nd" tabindex="0" role="button" aria-label="Nó 1: Nó 1 · antes do laço" data-tip="Nó 1 · antes do laço" data-code="int soma = 0;&#10;int i = 1;"><circle class="n" data-n="1" cx="120" cy="30" r="17"/><text class="t b" x="120" y="34.5" text-anchor="middle">1</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 2: Nó 2 · decisão do laço: volta mais uma vez?" data-tip="Nó 2 · decisão do laço: volta mais uma vez?" data-code="while (i &lt;= n)"><circle class="n" data-n="2" cx="120" cy="105" r="17"/><text class="t b" x="120" y="109.5" text-anchor="middle">2</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 3: Nó 3 · corpo do laço (uma volta)" data-tip="Nó 3 · corpo do laço (uma volta)" data-code="soma = soma + i;&#10;i++;"><circle class="n" data-n="3" cx="230" cy="105" r="17"/><text class="t b" x="230" y="109.5" text-anchor="middle">3</text></g><g class="nd" tabindex="0" role="button" aria-label="Nó 4: Nó 4 · depois do laço" data-tip="Nó 4 · depois do laço" data-code="return soma;"><circle class="n" data-n="4" cx="120" cy="185" r="17"/><text class="t b" x="120" y="189.5" text-anchor="middle">4</text></g></svg><div class="runbar"><span>Percorrer com</span><button data-run="0">n = 0</button><button data-run="1">n = 1</button><button data-run="2">n = 2</button><button data-run="3">n = 3</button><button data-run="4">n = 4</button></div><div class="runout">Escolha um n para ver o caminho no grafo.</div><figcaption>GFC do somatório: 4 nós, 4 arestas, <b>V(G) = 4 − 4 + 2 = 2</b> (um laço = uma decisão). A aresta (3,2) é a volta do laço. Passe o mouse num nó para ver o código.</figcaption></figure>
 
 | Requisito | Entrada | Caminho |
 |---|---|---|

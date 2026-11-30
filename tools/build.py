@@ -344,6 +344,14 @@ background:var(--card);border:1px solid var(--line);border-left:6px solid var(--
 .md h4{font-size:16px;margin:24px 0 6px;padding:6px 12px;border-radius:8px;background:var(--ts,var(--code));color:var(--tc,inherit);display:inline-block}
 .md table.dt td:not(:first-child),.md table.dt th:not(:first-child){text-align:center;min-width:34px}
 .md table.dt td:not(:first-child){font-weight:700;color:var(--tc,inherit)}
+.fig .nd{cursor:help;outline:none}
+.fig .nd:hover .n,.fig .nd:focus .n,.fig .nd.on .n{fill:var(--tc,#7c3aed);stroke-width:2.4}
+.fig .nd:hover text,.fig .nd:focus text,.fig .nd.on text{fill:var(--card)}
+#tip{position:fixed;z-index:30;max-width:340px;pointer-events:none;background:#1e1b2e;color:#ece9ff;border-radius:10px;padding:9px 12px;
+font-size:13px;line-height:1.4;box-shadow:0 8px 24px #0005;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+#tip.show{opacity:1;transform:none}
+#tip b{display:block;margin-bottom:5px;color:#fff}
+#tip pre{margin:0;font:12.5px ui-monospace,Menlo,monospace;white-space:pre;color:#c4f1c9}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
 .pg{text-decoration:none;font-size:13.5px;font-weight:600;padding:6px 14px;border-radius:999px;color:#fff;background:hsl(var(--h) 65% 48%)}
 .pg:hover{filter:brightness(1.1)}
@@ -481,6 +489,21 @@ function spy(){
   document.getElementById('totop').classList.toggle('show',window.scrollY>600);
 }
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{spy();tick=false})}},{passive:true});
+// dicas dos nós dos grafos (mouse, teclado e toque)
+const tip=document.createElement('div');tip.id='tip';document.body.appendChild(tip);
+let tipOn=null;
+function showTip(el){tipOn&&tipOn.classList.remove('on');tipOn=el;el.classList.add('on');
+  tip.innerHTML='';const b=document.createElement('b');b.textContent=el.dataset.tip;const pre=document.createElement('pre');pre.textContent=el.dataset.code;
+  tip.append(b,pre);const r=el.getBoundingClientRect();tip.classList.add('show');
+  const tw=tip.offsetWidth,th=tip.offsetHeight;let x=r.right+10,y=r.top+r.height/2-th/2;
+  if(x+tw>innerWidth-8)x=r.left-tw-10;if(x<8)x=Math.max(8,r.left+r.width/2-tw/2),y=r.bottom+10;
+  tip.style.left=x+'px';tip.style.top=Math.max(8,Math.min(y,innerHeight-th-8))+'px'}
+function hideTip(){tip.classList.remove('show');tipOn&&tipOn.classList.remove('on');tipOn=null}
+document.querySelectorAll('.nd[data-tip]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>showTip(el));el.addEventListener('mouseleave',hideTip);
+  el.addEventListener('focus',()=>showTip(el));el.addEventListener('blur',hideTip);
+  el.addEventListener('click',e=>{e.stopPropagation();tipOn===el?hideTip():showTip(el)})});
+document.addEventListener('click',hideTip);addEventListener('scroll',hideTip,{passive:true});
 addEventListener('resize',()=>{current=null;spy()});
 paint();spy();
 </script>

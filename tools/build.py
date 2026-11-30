@@ -38,15 +38,20 @@ def fix_blocks(text: str) -> str:
     return "\n".join(out)
 
 
-def alts_to_html(text: str) -> str:
-    """Converte linhas '(a) ...' consecutivas numa lista de alternativas."""
+def alts_to_html(text: str, parts: bool = False) -> str:
+    """Converte linhas '(a) ...' consecutivas numa lista de alternativas
+    (ou de itens de uma discursiva, quando parts=True: não clicáveis)."""
     out, buf, in_code = [], [], False
 
     def flush():
         if buf:
             out.append("")
-            out.append('<ol class="alts">' + "".join(
-                f'<li data-l="{l}" tabindex="0" role="button"><span class="alt-l">{l})</span> {md_inline(t)}</li>' for l, t in buf) + "</ol>")
+            if parts:
+                out.append('<ol class="alts parts">' + "".join(
+                    f'<li><span class="alt-l">{l})</span> {md_inline(t)}</li>' for l, t in buf) + "</ol>")
+            else:
+                out.append('<ol class="alts">' + "".join(
+                    f'<li data-l="{l}" tabindex="0" role="button"><span class="alt-l">{l})</span> {md_inline(t)}</li>' for l, t in buf) + "</ol>")
             out.append("")
             buf.clear()
 
@@ -115,8 +120,10 @@ def parse(path: Path):
         enun, _, resp = rest.partition("\n>>>")
         m = re.match(r"\*\*\(([a-e])\)", resp.strip())
         has_alts = re.search(r"^\(a\) ", enun, re.M)
-        questions.append({"id": head.strip(), "q": md(alts_to_html(enun.strip())), "a": md(resp.strip()),
-                          "ans": m.group(1) if (m and has_alts) else ""})
+        # discursiva com itens (a), (b)...: a resolução responde item por item
+        parts = len(re.findall(r"(?m)^\*\*\([a-e]\)", resp.strip())) > 1
+        questions.append({"id": head.strip(), "q": md(alts_to_html(enun.strip(), parts)), "a": md(resp.strip()),
+                          "ans": m.group(1) if (m and has_alts and not parts) else ""})
     return {"slug": path.stem, "title": title, "meta": meta, "resumo": md(resumo), "questions": questions}
 
 
@@ -383,6 +390,7 @@ font-size:13px;line-height:1.4;box-shadow:0 8px 24px #0005;opacity:0;transform:t
 ol.alts{list-style:none;padding-left:4px}
 ol.alts li{margin:5px 0;padding:4px 10px;border-radius:8px;background:var(--code)}
 .alt-l{font-weight:800;color:var(--tc);margin-right:4px}
+ol.alts.parts li{background:none;padding:2px 4px;margin:3px 0}
 .q[data-ans] ol.alts li{cursor:pointer;border:1.5px solid transparent;transition:.12s}
 .q[data-ans]:not(.answered) ol.alts li:hover{border-color:var(--tc);background:var(--ts)}
 .q.answered ol.alts li{cursor:default;opacity:.55}

@@ -142,6 +142,7 @@ font-size:13px;line-height:1.4;box-shadow:0 8px 24px #0005;opacity:0;transform:t
 ol.alts{list-style:none;padding-left:4px}
 ol.alts li{margin:5px 0;padding:4px 10px;border-radius:8px;background:var(--code)}
 .alt-l{font-weight:800;color:var(--tc);margin-right:4px}
+ol.alts.parts li{background:none;padding:2px 4px;margin:3px 0}
 .q[data-ans] ol.alts li{cursor:pointer;border:1.5px solid transparent;transition:.12s}
 .q[data-ans]:not(.answered) ol.alts li:hover{border-color:var(--tc);background:var(--ts)}
 .q.answered ol.alts li{cursor:default;opacity:.55}
@@ -3703,7 +3704,7 @@ Dois passos: (1) identificar as classes <strong>válidas e inválidas</strong> (
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><p>Um sistema passou em todas as atividades de verificação: o projeto está de acordo com os requisitos, e o código está de acordo com o projeto. Mesmo assim, o cliente recusou o sistema na entrega. Explique como isso é possível usando a diferença entre verificação e validação.</p></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p>A verificação só garante que cada artefato está de acordo com o artefato anterior: o projeto com os requisitos e o código com o projeto ("construímos o produto corretamente"). Se os <strong>requisitos</strong> já não refletiam o que o cliente realmente precisava (necessidade mal entendida, requisito esquecido, ambiente de uso diferente do imaginado), todos os artefatos seguintes herdam o problema e a verificação passa mesmo assim. Quem compara o sistema com o <strong>uso pretendido no ambiente real</strong> é a <strong>validação</strong> ("construímos o produto correto?"), e foi ela que falhou na entrega. Por isso é preciso validar cedo e com frequência (protótipos, revisões com o cliente, teste de aceitação), e não só verificar.</p></div></details>
-</div><div class="q" id="q-02_vv-Q10" data-q="02_vv-Q10" data-ans="a">
+</div><div class="q" id="q-02_vv-Q10" data-q="02_vv-Q10">
 <div class="qhead"><span class="qn">Q10</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><pre><code class="language-java">/* Devolve o maior elemento de v. O vetor tem ao menos um elemento. */
@@ -3715,7 +3716,7 @@ public int maior(int[] v) {
     return m;
 }
 </code></pre>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Onde está o defeito?</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Dê uma entrada em que o defeito é executado e não há falha, e diga se há erro nessa execução.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Dê uma entrada que provoca falha e descreva o erro e a falha. Use o modelo RIP para justificar</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> e (c).</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Onde está o defeito?</li><li><span class="alt-l">b)</span> Dê uma entrada em que o defeito é executado e não há falha, e diga se há erro nessa execução.</li><li><span class="alt-l">c)</span> Dê uma entrada que provoca falha e descreva o erro e a falha. Use o modelo RIP para justificar</li><li><span class="alt-l">b)</span> e (c).</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a)</strong> Na inicialização <code>int m = 0;</code>. O correto seria <code>int m = v[0];</code> (ou <code>Integer.MIN_VALUE</code>). O 0 é um valor arbitrário que pode ser maior que todos os elementos.</p>
 <p><strong>(b)</strong> <code>v = [3, 5]</code>: a linha com defeito é executada (<strong>R</strong>). Logo após ela, <code>m = 0</code>, mas o estado correto seria <code>m = 3</code>, ou seja, <strong>há erro</strong> (<strong>I</strong>). Na primeira iteração, <code>3 &gt; 0</code> faz <code>m = 3</code> e o erro é "apagado". O retorno é 5, que está correto: <strong>não há propagação</strong> e, portanto, não há falha. Qualquer vetor com algum elemento positivo serve. Um caso curioso é <code>v = [0, -2]</code>: o defeito é executado, mas <code>m = 0</code> coincide com <code>v[0]</code>, então não há nem erro nem falha (não há infecção).</p>
 <p><strong>(c)</strong> <code>v = [-3, -5]</code>: <strong>R</strong> (a inicialização executa); <strong>I</strong> (m = 0 em vez de -3); nenhum elemento é maior que 0, então o estado incorreto persiste e chega ao <code>return</code> (<strong>P</strong>). <strong>Erro:</strong> m = 0 em vez de -3 durante toda a execução. <strong>Falha:</strong> o método devolve 0 quando deveria devolver -3 (e 0 nem pertence ao vetor).</p></div></details>
@@ -4008,7 +4009,7 @@ public int somaPares(int[] v) {
 <div class="md"><p>Uma empresa passa a exigir 100% de cobertura de teste para aceitar qualquer entrega, e os times começam a escrever testes sem asserção para atingir o número. Esse fenômeno é descrito:</p>
 <ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> pela métrica RFC, que mede a superfície de teste.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> pela Lei de Goodhart: quando a medida vira meta, deixa de ser boa medida.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> pela complexidade cognitiva, que penaliza o aninhamento.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> pela escala ordinal, que não permite calcular cobertura.</li><li data-l="e" tabindex="0" role="button"><span class="alt-l">e)</span> pelo GQM, que manda coletar toda métrica disponível.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(b).</strong></p></div></details>
-</div><div class="q" id="q-04_metricas-Q11" data-q="04_metricas-Q11" data-ans="a">
+</div><div class="q" id="q-04_metricas-Q11" data-q="04_metricas-Q11">
 <div class="qhead"><span class="qn">Q11</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><pre><code class="language-java">public String conceito(int nota) {
@@ -4024,7 +4025,7 @@ public int somaPares(int[] v) {
     return c;
 }
 </code></pre>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Desenhe o grafo de fluxo de controle, numerando os nós.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Calcule V(G) pela fórmula E − N + 2P e pelo número de pontos de decisão, e confira que as duas contas dão o mesmo resultado.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Liste um conjunto de caminhos independentes e, para cada um, uma nota que o percorra.</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Desenhe o grafo de fluxo de controle, numerando os nós.</li><li><span class="alt-l">b)</span> Calcule V(G) pela fórmula E − N + 2P e pelo número de pontos de decisão, e confira que as duas contas dão o mesmo resultado.</li><li><span class="alt-l">c)</span> Liste um conjunto de caminhos independentes e, para cada um, uma nota que o percorra.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a) Nós:</strong></p>
 <ol>
 <li><code>c = "C"; if (nota &gt;= 9)</code></li>
@@ -4293,7 +4294,7 @@ System.out.println(a.equals(b));
 <div class="md"><p>Onde fica o teste da classe br.ufrj.cos482.Produto, num projeto organizado como visto em aula, e por que ele fica no mesmo pacote?</p>
 <ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> No mesmo arquivo Produto.java, numa segunda classe pública.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Em src/main/java/br/ufrj/cos482/ProdutoTest.java, para ser compilado junto com o código de produção.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Em src/test/java/ProdutoTest.java, fora de pacote, para não poluir o código.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> Em qualquer pasta, porque o pacote não precisa espelhar o diretório.</li><li data-l="e" tabindex="0" role="button"><span class="alt-l">e)</span> Em src/test/java/br/ufrj/cos482/ProdutoTest.java, no mesmo pacote, o que lhe dá acesso aos membros não privados de Produto.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(e).</strong></p></div></details>
-</div><div class="q" id="q-06_java_junit-Q9" data-q="06_java_junit-Q9" data-ans="a">
+</div><div class="q" id="q-06_java_junit-Q9" data-q="06_java_junit-Q9">
 <div class="qhead"><span class="qn">Q9</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><p>Considere o teste abaixo, do exemplo do carro.</p>
@@ -4305,7 +4306,7 @@ public void testaConsumo() {
     Assertions.assertEquals(20, c.ultimoConsumo());
 }
 </code></pre>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Separe o teste em preparar, agir e verificar.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Que relação ele tem com o teste de consumo de carro descrito na aula 2?</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Se ultimoConsumo() devolver 18, o que o JUnit informa, e o que o teste diz sobre a classe Carro?</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Separe o teste em preparar, agir e verificar.</li><li><span class="alt-l">b)</span> Que relação ele tem com o teste de consumo de carro descrito na aula 2?</li><li><span class="alt-l">c)</span> Se ultimoConsumo() devolver 18, o que o JUnit informa, e o que o teste diz sobre a classe Carro?</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a)</strong></p>
 <ul>
 <li><strong>Preparar:</strong> <code>Carro c = new Carro(45);</code> e <code>c.abastecer(c.getCapacidadeTanque());</code> (cria o carro e enche o tanque).</li>
@@ -4826,7 +4827,7 @@ lista.size();
 <div class="md"><p>Qual das características abaixo aumenta a testabilidade de uma classe?</p>
 <ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Ter métodos void que escondem o resultado no estado interno.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Usar um singleton global para acessar o banco.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Criar as dependências com new dentro da própria classe.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> Receber as dependências pelo construtor.</li><li data-l="e" tabindex="0" role="button"><span class="alt-l">e)</span> Sortear valores com Random dentro do método.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(d).</strong> Todas as outras diminuem a testabilidade.</p></div></details>
-</div><div class="q" id="q-10_mockito-Q8" data-q="10_mockito-Q8" data-ans="a">
+</div><div class="q" id="q-10_mockito-Q8" data-q="10_mockito-Q8">
 <div class="qhead"><span class="qn">Q8</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><pre><code class="language-java">public class Saudacao {
@@ -4839,7 +4840,7 @@ lista.size();
     }
 }
 </code></pre>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Por que é difícil escrever um teste repetível para o caso "Bom dia"?</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Que mudança no projeto da classe torna o teste possível?</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Que tipo de dublê você usaria no teste, e por quê? Não é preciso escrever o código.</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Por que é difícil escrever um teste repetível para o caso "Bom dia"?</li><li><span class="alt-l">b)</span> Que mudança no projeto da classe torna o teste possível?</li><li><span class="alt-l">c)</span> Que tipo de dublê você usaria no teste, e por quê? Não é preciso escrever o código.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a)</strong> A hora vem de <code>LocalTime.now()</code>, uma dependência <strong>escondida</strong> do relógio do sistema. O resultado depende de <strong>quando</strong> o teste roda: de manhã devolve "Bom dia", à tarde "Boa tarde". O teste não é <strong>repetível</strong> (passa ou falha conforme o horário, ou seja, é flaky) e o teste não controla a entrada.</p>
 <p><strong>(b)</strong> <strong>Injetar a dependência do tempo.</strong> A classe passa a receber pelo construtor um <code>Relogio</code> (interface própria com <code>int hora()</code>) ou um <code>java.time.Clock</code>, e usa <code>LocalTime.now(clock)</code>. Alternativa mais simples: receber a hora como parâmetro (<code>mensagem(String nome, int hora)</code>). Assim o teste controla o "agora".</p>
 <p><strong>(c)</strong> Um <strong>stub</strong> (por exemplo, <code>RelogioFixo</code> que devolve 10, ou <code>Clock.fixed(...)</code>, ou um mock do Mockito usado como stub com <code>when(relogio.hora()).thenReturn(10)</code>). O teste só precisa de um <strong>valor de retorno previsível</strong> (a hora). O que se verifica é o <strong>estado</strong> (a String devolvida, com <code>assertEquals("Bom dia, Ana", ...)</code>), e não uma interação, então não faz sentido cobrar chamadas com <code>verify</code>.</p></div></details>
@@ -4922,11 +4923,11 @@ lista.size();
 <div class="md"><p>Um defeito comum é escrever &gt; no lugar de &gt;= na comparação que separa duas faixas de preço. Qual critério procura especificamente esse tipo de defeito?</p>
 <ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Análise do valor limite.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Tabela de decisão.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Teste de aceitação.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> Teste de fumaça.</li><li data-l="e" tabindex="0" role="button"><span class="alt-l">e)</span> Particionamento em classes de equivalência.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a) Análise do valor limite.</strong></p></div></details>
-</div><div class="q" id="q-11_teste_funcional-Q11" data-q="11_teste_funcional-Q11" data-ans="a">
+</div><div class="q" id="q-11_teste_funcional-Q11" data-q="11_teste_funcional-Q11">
 <div class="qhead"><span class="qn">Q11</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><p>Um sistema acadêmico tem a seguinte especificação para o cadastro de senha: <em>A senha deve ter de 8 a 20 caracteres e conter ao menos um dígito. O tipo de conta deve ser aluno, professor ou técnico, e cada tipo recebe permissões diferentes. Entradas inválidas geram mensagem de erro.</em></p>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Monte a tabela de classes de equivalência, válidas e inválidas, numerando cada classe.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Projete os casos de teste seguindo as duas regras vistas em aula, e indique as classes cobertas por cada caso.</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Monte a tabela de classes de equivalência, válidas e inválidas, numerando cada classe.</li><li><span class="alt-l">b)</span> Projete os casos de teste seguindo as duas regras vistas em aula, e indique as classes cobertas por cada caso.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a)</strong></p>
 <table>
 <thead>
@@ -5055,11 +5056,11 @@ lista.size();
 </tbody>
 </table>
 <p>Opcionalmente, também os valores logo dentro (9 e 19), como na tabela do peso da aula. Vale ainda pensar na senha vazia (0), que pode seguir outro caminho no código.</p></div></details>
-</div><div class="q" id="q-11_teste_funcional-Q13" data-q="11_teste_funcional-Q13" data-ans="a">
+</div><div class="q" id="q-11_teste_funcional-Q13" data-q="11_teste_funcional-Q13">
 <div class="qhead"><span class="qn">Q13</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><p>A biblioteca tem a seguinte regra de empréstimo: <em>Livro de consulta local nunca sai da biblioteca. Para os demais livros, o leitor com multa pendente tem o empréstimo negado por multa, mesmo que já esteja no limite de livros. O leitor sem multa que já tem três livros emprestados tem o empréstimo negado por limite. Nos outros casos, o empréstimo é realizado.</em></p>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Separe condições e ações.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Monte a tabela de decisão reduzida, usando o traço.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Escreva um caso de teste por regra.</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Separe condições e ações.</li><li><span class="alt-l">b)</span> Monte a tabela de decisão reduzida, usando o traço.</li><li><span class="alt-l">c)</span> Escreva um caso de teste por regra.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a)</strong> Condições: <strong>C1</strong> o livro é de consulta local? <strong>C2</strong> o leitor tem multa pendente? <strong>C3</strong> o leitor já tem três livros emprestados?
 Ações: <strong>A1</strong> negar (livro de consulta), <strong>A2</strong> negar por multa, <strong>A3</strong> negar por limite, <strong>A4</strong> realizar o empréstimo.</p>
 <p><strong>(b)</strong> São 2³ = 8 combinações, reduzidas a <strong>4 regras</strong>. A ordem das condições segue a precedência.</p>
@@ -5309,7 +5310,7 @@ Ações: <strong>A1</strong> negar (livro de consulta), <strong>A2</strong> nega
 <div class="md"><p>Por que o critério todos-caminhos não pode ser satisfeito num programa com laço?</p>
 <ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Porque laço não gera caminho no GFC.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Porque todos-caminhos só se aplica a fluxo de dados.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Porque o JaCoCo não mede caminhos.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> Porque cada volta a mais no laço é um caminho novo, e os caminhos não têm fim.</li><li data-l="e" tabindex="0" role="button"><span class="alt-l">e)</span> Porque laços sempre têm requisitos não executáveis.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(d).</strong></p></div></details>
-</div><div class="q" id="q-13_teste_estrutural-Q12" data-q="13_teste_estrutural-Q12" data-ans="a">
+</div><div class="q" id="q-13_teste_estrutural-Q12" data-q="13_teste_estrutural-Q12">
 <div class="qhead"><span class="qn">Q12</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><pre><code class="language-java">public int contaNegativos(int[] v) {
@@ -5324,7 +5325,7 @@ Ações: <strong>A1</strong> negar (livro de consulta), <strong>A2</strong> nega
     return c;
 }
 </code></pre>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Desenhe o GFC e numere os nós.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Liste os requisitos de todos-nós e de todas-arestas.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Dê um único caso de teste que satisfaça todas-arestas, com o resultado esperado.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> Calcule V(G) e liste os caminhos do teste do caminho básico.</li><li data-l="e" tabindex="0" role="button"><span class="alt-l">e)</span> Dê as entradas que o teste de laços pede para 0, 1 e mais de uma volta.</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Desenhe o GFC e numere os nós.</li><li><span class="alt-l">b)</span> Liste os requisitos de todos-nós e de todas-arestas.</li><li><span class="alt-l">c)</span> Dê um único caso de teste que satisfaça todas-arestas, com o resultado esperado.</li><li><span class="alt-l">d)</span> Calcule V(G) e liste os caminhos do teste do caminho básico.</li><li><span class="alt-l">e)</span> Dê as entradas que o teste de laços pede para 0, 1 e mais de uma volta.</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a)</strong> Nós:</p>
 <ol>
 <li><code>int c = 0; int i = 0;</code></li>
@@ -5668,7 +5669,7 @@ Quanto ao colega: <strong>não dá para comparar</strong> assim. O escore só se
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p>É a lei de Goodhart, na formulação de Strathern. Uma medida é útil enquanto <strong>indica</strong> algo que nos interessa (aqui, "os testes exercitam e conferem bem o código"). Quando ela vira <strong>alvo</strong> com consequência (bloquear o merge), as pessoas passam a otimizar <strong>o número</strong>, e não a coisa que ele deveria indicar, e o número deixa de significar o que significava.</p>
 <p><strong>Gate de cobertura:</strong> com "≥ 80% de branches ou a PR não entra", o caminho mais curto é escrever testes que <strong>apenas chamam</strong> os métodos, sem asserções. A cobertura vai a 100%, o gate passa, e os testes não conferem nada (é a PR 3: cobertura 100%, escore 0). A cobertura diz o que <strong>executou</strong>, não o que foi <strong>verificado</strong>.</p>
 <p><strong>Gate de mutação:</strong> fecha essa brecha, porque teste sem asserção não mata mutante, mas tem as suas próprias. O escore depende do <strong>conjunto de operadores</strong> escolhido (com menos mutadores ou mutadores mais fracos, o escore sobe sem os testes melhorarem; DEFAULTS × STRONGER × ALL dão números diferentes). Dá para <strong>restringir <code>targetClasses</code></strong> às classes fáceis. Mutantes <strong>equivalentes</strong> distorcem o número (e "tratar como equivalente" pode virar desculpa). Também é possível escrever asserções específicas só para matar mutantes, sem testar o comportamento relevante. Por isso: <strong>dois gates que medem coisas diferentes fecham mais brechas que um</strong>, e o gate <strong>não substitui ler o teste</strong> (revisão de código).</p></div></details>
-</div><div class="q" id="q-15_ci_cd-Q13" data-q="15_ci_cd-Q13" data-ans="a">
+</div><div class="q" id="q-15_ci_cd-Q13" data-q="15_ci_cd-Q13">
 <div class="qhead"><span class="qn">Q13</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><p>Na PR 5, o método abaixo foi acrescentado ao Jokenpo, com cinco testes que chamam o jogar com literais como "papel" e "pedra". Os testes passaram, a cobertura do código novo foi 100% e o PIT deu 95%.</p>
@@ -5685,7 +5686,7 @@ Quanto ao colega: <strong>não dá para comparar</strong> assim. O escore só se
     return -1;
 }
 </code></pre>
-<ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> Qual é o defeito?</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> Por que os testes passaram?</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Dê uma entrada que faria o jogo errar.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> Que passo do pipeline barrou a pull request, e com que condição do quality gate?</li></ol></div>
+<ol class="alts parts"><li><span class="alt-l">a)</span> Qual é o defeito?</li><li><span class="alt-l">b)</span> Por que os testes passaram?</li><li><span class="alt-l">c)</span> Dê uma entrada que faria o jogo errar.</li><li><span class="alt-l">d)</span> Que passo do pipeline barrou a pull request, e com que condição do quality gate?</li></ol></div>
 <details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(a)</strong> As Strings são comparadas com <strong><code>==</code></strong>, que compara <strong>referência</strong>, e não conteúdo. O correto é <code>"papel".equals(escolha)</code>. É a "armadilha número 1" da aula 8.</p>
 <p><strong>(b)</strong> Os testes usam <strong>literais</strong> (<code>jogar("papel", "pedra")</code>). Em Java, literais iguais são <strong>internados</strong> no <em>string pool</em>: o <code>"papel"</code> do teste e o <code>"papel"</code> do método são <strong>o mesmo objeto</strong>, então <code>==</code> dá <code>true</code> por coincidência. Cobertura e mutação não ajudam: os testes executam todos os ramos e conferem o resultado para essas entradas, mas nenhuma entrada usa uma String construída em tempo de execução.</p>
 <p><strong>(c)</strong> Qualquer String igual em conteúdo, mas criada em tempo de execução: <code>jokenpo.jogar(new String("papel"), "pedra")</code>, ou o valor lido do teclado, de um formulário ou de um arquivo (<code>scanner.nextLine()</code> com "papel"), ou <code>"pap" + "el"</code> montado dinamicamente. <code>codigo</code> devolve −1 e o jogo responde <strong>−1 (escolha inválida)</strong> em vez de 1.</p>

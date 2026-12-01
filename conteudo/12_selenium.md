@@ -114,7 +114,20 @@ Pelas boas práticas de Page Object vistas em aula, onde fica a asserção?
 (d) No teste. A página sabe operar a tela, e quem decide o que é certo é o caso de teste.
 (e) Em lugar nenhum: Page Object dispensa asserção.
 >>>
-**(d).**
+**(d).** A classe de página **opera a tela** (preenche, clica, lê textos) e **devolve o que leu**. Quem diz se o resultado está certo é **o teste**, porque o "certo" muda de um caso para outro: a mesma tela de login dá sucesso num teste e erro em outro.
+```java
+// Página: só opera e lê, sem assert
+class PaginaLogin {
+    void entrar(String email, String senha) { /* preenche e clica */ }
+    String mensagemDeErro() { return driver.findElement(ERRO).getText(); }
+}
+// Teste: decide o que é certo
+@Test void senhaErrada() {
+    pagina.entrar("a@b.com", "errada");
+    assertEquals("Your email or password is incorrect!", pagina.mensagemDeErro());
+}
+```
+Se o `assert` ficasse **dentro** da página (c), ela só serviria para um resultado esperado: o teste de login válido e o de login inválido não poderiam usar o mesmo método. A (a) e a (b) estão no lugar errado do ciclo, porque o `@AfterEach` é para limpeza e o construtor para inicialização. A (e) está errada porque teste sem asserção não verifica nada.
 
 ### Q8
 Por que cada teste de interface abre um navegador novo no @BeforeEach e o fecha com quit() no @AfterEach, em vez de reaproveitar o mesmo navegador?

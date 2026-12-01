@@ -5185,7 +5185,19 @@ Ações: <strong>A1</strong> negar (livro de consulta), <strong>A2</strong> nega
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
 <div class="md"><p>Pelas boas práticas de Page Object vistas em aula, onde fica a asserção?</p>
 <ol class="alts"><li data-l="a" tabindex="0" role="button"><span class="alt-l">a)</span> No @AfterEach.</li><li data-l="b" tabindex="0" role="button"><span class="alt-l">b)</span> No construtor da classe de página.</li><li data-l="c" tabindex="0" role="button"><span class="alt-l">c)</span> Dentro do método da classe de página, para não repetir código.</li><li data-l="d" tabindex="0" role="button"><span class="alt-l">d)</span> No teste. A página sabe operar a tela, e quem decide o que é certo é o caso de teste.</li><li data-l="e" tabindex="0" role="button"><span class="alt-l">e)</span> Em lugar nenhum: Page Object dispensa asserção.</li></ol></div>
-<details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(d).</strong></p></div></details>
+<details><summary>Ver resolução</summary><div class="verdict"></div><div class="ans md"><p><strong>(d).</strong> A classe de página <strong>opera a tela</strong> (preenche, clica, lê textos) e <strong>devolve o que leu</strong>. Quem diz se o resultado está certo é <strong>o teste</strong>, porque o "certo" muda de um caso para outro: a mesma tela de login dá sucesso num teste e erro em outro.</p>
+<pre><code class="language-java">// Página: só opera e lê, sem assert
+class PaginaLogin {
+    void entrar(String email, String senha) { /* preenche e clica */ }
+    String mensagemDeErro() { return driver.findElement(ERRO).getText(); }
+}
+// Teste: decide o que é certo
+@Test void senhaErrada() {
+    pagina.entrar(&quot;a@b.com&quot;, &quot;errada&quot;);
+    assertEquals(&quot;Your email or password is incorrect!&quot;, pagina.mensagemDeErro());
+}
+</code></pre>
+<p>Se o <code>assert</code> ficasse <strong>dentro</strong> da página (c), ela só serviria para um resultado esperado: o teste de login válido e o de login inválido não poderiam usar o mesmo método. A (a) e a (b) estão no lugar errado do ciclo, porque o <code>@AfterEach</code> é para limpeza e o construtor para inicialização. A (e) está errada porque teste sem asserção não verifica nada.</p></div></details>
 </div><div class="q" id="q-12_selenium-Q8" data-q="12_selenium-Q8" data-ans="e">
 <div class="qhead"><span class="qn">Q8</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>

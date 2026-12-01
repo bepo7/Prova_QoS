@@ -230,6 +230,15 @@ Considere o sistema de matrícula de uma universidade, em que os alunos se inscr
 
 **(c)** Requisito para **eficiência de desempenho** (capacidade e tempo de resposta): *"Com 5.000 alunos simultâneos fazendo inscrições durante 10 minutos, 95% das requisições de inscrição devem ser respondidas em até 3 segundos, e nenhuma pode falhar por sobrecarga (erro 5xx)."* **Como verificar:** **teste de carga** (e de stress para achar o ponto de ruptura) com JMeter ou Locust, num ambiente próximo do real, simulando o perfil do início do período, e medindo o percentil 95 e a taxa de erros.
 
+**Requisitos verificáveis para as outras duas de nível Alta** (mesmo formato: condição precisa + como verificar):
+
+| Característica | Requisito | Como verificar |
+|---|---|---|
+| **Segurança** (integridade e autenticidade) | *"Um aluno autenticado só pode incluir ou cancelar inscrições na própria matrícula. Uma requisição de inscrição ou cancelamento que traga o identificador de outro aluno deve ser recusada com HTTP 403, sem alterar nenhum dado, e a tentativa deve ser registrada no log de auditoria com usuário, data e hora."* | **Teste de segurança** automatizado: logar como o aluno A, enviar a requisição trocando o id para o aluno B e conferir (1) a resposta 403, (2) que as inscrições de B continuam iguais no banco e (3) que o log tem a tentativa. Repetir para incluir e cancelar. |
+| **Adequação funcional** (correção) | *"O sistema deve recusar a inscrição numa turma quando o aluno não tiver todos os pré-requisitos aprovados ou quando a turma não tiver vaga, mostrando o motivo da recusa. Quando a inscrição for aceita, o número de vagas da turma deve diminuir em exatamente 1."* | **Teste funcional** com **tabela de decisão** (condições: tem pré-requisito? há vaga?; ações: aceitar/recusar e mensagem), um caso por regra, mais a **análise do valor limite** nas vagas: turma com 1 vaga (aceita e fica com 0) e com 0 vagas (recusa). |
+
+O que torna cada um verificável: diz **quem**, **o que acontece** e **qual resultado observável** se confere (403, banco inalterado, log, vagas − 1). "O sistema deve ser seguro" ou "deve matricular corretamente" não dá para testar.
+
 ### Q11
 Explique por que um alto grau em todas as características da ISO/IEC 25010 é impossível. Dê um exemplo de decisão de projeto que ganha numa característica e perde em outra, diferente do cache. O que isso diz de um grupo que atribuiu nível Alta às nove características na Entrega 2?
 >>>

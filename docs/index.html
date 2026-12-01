@@ -5809,7 +5809,30 @@ Quanto ao colega: <strong>não dá para comparar</strong> assim. O escore só se
 </tr>
 </tbody>
 </table>
-<p><strong>(c)</strong> Requisito para <strong>eficiência de desempenho</strong> (capacidade e tempo de resposta): <em>"Com 5.000 alunos simultâneos fazendo inscrições durante 10 minutos, 95% das requisições de inscrição devem ser respondidas em até 3 segundos, e nenhuma pode falhar por sobrecarga (erro 5xx)."</em> <strong>Como verificar:</strong> <strong>teste de carga</strong> (e de stress para achar o ponto de ruptura) com JMeter ou Locust, num ambiente próximo do real, simulando o perfil do início do período, e medindo o percentil 95 e a taxa de erros.</p></div></details>
+<p><strong>(c)</strong> Requisito para <strong>eficiência de desempenho</strong> (capacidade e tempo de resposta): <em>"Com 5.000 alunos simultâneos fazendo inscrições durante 10 minutos, 95% das requisições de inscrição devem ser respondidas em até 3 segundos, e nenhuma pode falhar por sobrecarga (erro 5xx)."</em> <strong>Como verificar:</strong> <strong>teste de carga</strong> (e de stress para achar o ponto de ruptura) com JMeter ou Locust, num ambiente próximo do real, simulando o perfil do início do período, e medindo o percentil 95 e a taxa de erros.</p>
+<p><strong>Requisitos verificáveis para as outras duas de nível Alta</strong> (mesmo formato: condição precisa + como verificar):</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Requisito</th>
+<th>Como verificar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Segurança</strong> (integridade e autenticidade)</td>
+<td><em>"Um aluno autenticado só pode incluir ou cancelar inscrições na própria matrícula. Uma requisição de inscrição ou cancelamento que traga o identificador de outro aluno deve ser recusada com HTTP 403, sem alterar nenhum dado, e a tentativa deve ser registrada no log de auditoria com usuário, data e hora."</em></td>
+<td><strong>Teste de segurança</strong> automatizado: logar como o aluno A, enviar a requisição trocando o id para o aluno B e conferir (1) a resposta 403, (2) que as inscrições de B continuam iguais no banco e (3) que o log tem a tentativa. Repetir para incluir e cancelar.</td>
+</tr>
+<tr>
+<td><strong>Adequação funcional</strong> (correção)</td>
+<td><em>"O sistema deve recusar a inscrição numa turma quando o aluno não tiver todos os pré-requisitos aprovados ou quando a turma não tiver vaga, mostrando o motivo da recusa. Quando a inscrição for aceita, o número de vagas da turma deve diminuir em exatamente 1."</em></td>
+<td><strong>Teste funcional</strong> com <strong>tabela de decisão</strong> (condições: tem pré-requisito? há vaga?; ações: aceitar/recusar e mensagem), um caso por regra, mais a <strong>análise do valor limite</strong> nas vagas: turma com 1 vaga (aceita e fica com 0) e com 0 vagas (recusa).</td>
+</tr>
+</tbody>
+</table>
+<p>O que torna cada um verificável: diz <strong>quem</strong>, <strong>o que acontece</strong> e <strong>qual resultado observável</strong> se confere (403, banco inalterado, log, vagas − 1). "O sistema deve ser seguro" ou "deve matricular corretamente" não dá para testar.</p></div></details>
 </div><div class="q" id="q-16_produto_processo-Q11" data-q="16_produto_processo-Q11">
 <div class="qhead"><span class="qn">Q11</span>
 <span class="marks"><button class="mk ok" title="Acertei">✓</button><button class="mk bad" title="Errei / revisar">✗</button></span></div>
